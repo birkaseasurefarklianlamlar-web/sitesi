@@ -1,0 +1,5753 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4e8d2">
+<title>Bir Kase Aşure · Farklı Anlamlar</title>
+<style>
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/GOTHAM-BOLD.TTF') format('truetype');
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/GOTHAM-BLACK.TTF') format('truetype');
+  font-weight:900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-Light.otf') format('opentype');
+  font-weight:300;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-Book.otf') format('opentype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-BookItalic.otf') format('opentype');
+  font-weight:400;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-Medium.otf') format('opentype');
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-Medium.otf') format('opentype');
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-BoldItalic.otf') format('opentype');
+  font-weight:700;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham';
+  src:url('assets/fonts/Gotham-Ultra.otf') format('opentype');
+  font-weight:800;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --paper:#f4e8d2;
+  --paper-warm:#ead8b9;
+  --ink:#141414;
+  --accent:#141414;
+  --muted:#47413c;
+  --card-white:#fffaf0;
+  --font-display:'Gotham',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:'Gotham',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ==================== SAYFA 1: HERO ==================== */
+.hero-track{
+  position:relative;
+  height:220vh;
+  background:var(--paper);
+}
+.hero{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  min-height:580px;
+  overflow:hidden;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 34%,rgba(255,250,239,.98),rgba(244,232,210,.88) 48%,rgba(244,232,210,.2) 100%),var(--paper);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.14;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+.brand-title{
+  position:absolute;
+  z-index:4;
+  top:33%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.92);
+  width:clamp(260px,36vw,520px);
+  height:auto;
+  max-height:42vh;
+  object-fit:contain;
+  opacity:0;
+  pointer-events:none;
+  user-select:none;
+  will-change:opacity,transform;
+}
+#physicsCanvas{
+  position:absolute;
+  z-index:1;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+  cursor:grab;
+}
+#physicsCanvas.dragging{cursor:grabbing}
+
+.scroll-cue{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,250,239,.84);
+  border:1px solid rgba(20,20,20,.16);
+  color:var(--ink);
+  text-decoration:none;
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
+  backdrop-filter:blur(6px);
+  transition:transform .25s ease, background .25s ease;
+}
+.scroll-cue:hover{
+  transform:translateX(-50%) translateY(-2px);
+  background:rgba(255,250,239,.98);
+}
+
+/* ==================== SAYFA 2: KAZAN + ORGANİK DUMAN + KOMPAKT BEYAZ KART ==================== */
+.chapter-track{
+  position:relative;
+  height:310vh;
+  background:#f7eee2;
+}
+.chapter-sticky{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  padding:20px 3vw;
+  isolation:isolate;
+}
+.chapter-sticky::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-6%;
+  background:
+    linear-gradient(180deg,rgba(255,248,238,.10),rgba(255,248,238,.16)),
+    url('assets/mutfak-arkaplan.png') center center / cover no-repeat;
+  opacity:.68;
+  transform:translate3d(var(--kitchen-x,0px),var(--kitchen-y,0px),0) scale(1.06);
+  will-change:transform;
+  pointer-events:none;
+}
+.chapter-sticky::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(90deg,rgba(255,248,238,.08),transparent 35%,rgba(255,248,238,.06));
+  pointer-events:none;
+}
+
+.pot-steam-wrap{
+  position:absolute;
+  left:50%;
+  bottom:84%;
+  transform:translateX(-50%);
+  width:165%;
+  max-width:none;
+  height:165vh;
+  pointer-events:none;
+  z-index:4;
+  overflow:visible;
+  transition:transform .45s cubic-bezier(.22,.8,.26,1);
+}
+.steam-ribbon{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:var(--w, 300px);
+  height:auto;
+  margin-left:calc(var(--w, 300px) * -0.5 + var(--ox, 0px));
+  opacity:0;
+  transform-origin:50% 96%;
+  mix-blend-mode:screen;
+  filter:brightness(1.38) contrast(1.06) drop-shadow(0 6px 18px rgba(255,252,242,.22));
+  animation:smokeRibbonSpread var(--dur, 8.6s) cubic-bezier(.28,.08,.38,.94) infinite;
+  animation-delay:var(--del, 0s);
+  will-change:transform,opacity;
+  user-select:none;
+}
+.steam-ribbon.r1{--w:310px;--ox:-12px;--sx:1;--dx0:-10px;--dx1:-190px;--dx2:-360px;--dy1:-34vh;--dy2:-82vh;--rot0:-3deg;--rot1:-11deg;--rot2:-19deg;--s0:.42;--s1:1.18;--s2:1.88;--max-op:.44;--dur:8.8s;--del:0s}
+.steam-ribbon.r2{--w:330px;--ox:16px;--sx:-1;--dx0:12px;--dx1:210px;--dx2:410px;--dy1:-32vh;--dy2:-80vh;--rot0:3deg;--rot1:12deg;--rot2:21deg;--s0:.40;--s1:1.24;--s2:1.96;--max-op:.42;--dur:9.4s;--del:-2.2s}
+.steam-ribbon.r3{--w:275px;--ox:-4px;--sx:1;--dx0:4px;--dx1:45px;--dx2:-65px;--dy1:-42vh;--dy2:-96vh;--rot0:2deg;--rot1:-6deg;--rot2:8deg;--s0:.38;--s1:1.14;--s2:1.78;--max-op:.46;--dur:7.9s;--del:-4.1s}
+.steam-ribbon.r4{--w:360px;--ox:-26px;--sx:1;--dx0:-18px;--dx1:-310px;--dx2:-580px;--dy1:-28vh;--dy2:-72vh;--rot0:-5deg;--rot1:-16deg;--rot2:-26deg;--s0:.44;--s1:1.30;--s2:2.12;--max-op:.36;--dur:10.2s;--del:-5.6s}
+.steam-ribbon.r5{--w:355px;--ox:28px;--sx:-1;--dx0:18px;--dx1:330px;--dx2:620px;--dy1:-30vh;--dy2:-74vh;--rot0:5deg;--rot1:16deg;--rot2:26deg;--s0:.44;--s1:1.28;--s2:2.10;--max-op:.36;--dur:10.6s;--del:-7.1s}
+.steam-ribbon.r6{--w:290px;--ox:8px;--sx:-1;--dx0:-6px;--dx1:-95px;--dx2:140px;--dy1:-46vh;--dy2:-102vh;--rot0:-2deg;--rot1:7deg;--rot2:-9deg;--s0:.36;--s1:1.12;--s2:1.75;--max-op:.40;--dur:8.4s;--del:-1.3s}
+
+@keyframes smokeRibbonSpread{
+  0%{
+    opacity:0;
+    transform:translate3d(var(--dx0, 0px), 24px, 0) scaleX(calc(var(--sx, 1) * var(--s0, .4))) scaleY(var(--s0, .4)) rotate(var(--rot0, 0deg));
+  }
+  16%{
+    opacity:var(--max-op, .42);
+  }
+  52%{
+    opacity:calc(var(--max-op, .42) * .78);
+    transform:translate3d(var(--dx1, 60px), var(--dy1, -35vh), 0) scaleX(calc(var(--sx, 1) * var(--s1, 1.2))) scaleY(var(--s1, 1.2)) rotate(var(--rot1, 8deg));
+  }
+  82%{
+    opacity:calc(var(--max-op, .42) * .34);
+  }
+  100%{
+    opacity:0;
+    transform:translate3d(var(--dx2, 140px), var(--dy2, -85vh), 0) scaleX(calc(var(--sx, 1) * var(--s2, 1.9))) scaleY(var(--s2, 1.9)) rotate(var(--rot2, 16deg));
+  }
+}
+
+.cauldron-stage{
+  --p:0;
+  --hover:0;
+  position:relative;
+  width:100%;
+  height:100%;
+  margin:0;
+  isolation:isolate;
+}
+
+.pot-wrap{
+  --s1:clamp(0, calc(var(--p) / 0.42), 1);
+  --s2:clamp(0, calc((var(--p) - 0.42) / 0.58), 1);
+  --sc:calc((1 - var(--s1)) * 1.22 + var(--s1) * (1 - var(--s2)) * 1.54 + var(--s2) * 1.38 + var(--hover) * 0.02);
+  position:absolute;
+  z-index:3;
+  left:0;
+  bottom:0;
+  width:clamp(420px,48vw,660px);
+  transform-origin:left bottom;
+  transform:
+    translate3d(
+      calc((1 - var(--s2)) * (50vw - 50% * var(--sc)) - var(--s2) * 38%),
+      calc((1 - var(--s1)) * 116% + var(--s1) * (1 - var(--s2)) * (-50vh + 50% * var(--sc) + 14%) + var(--s2) * 28%),
+      0
+    )
+    scale(var(--sc));
+  transition:transform .34s cubic-bezier(.22,.8,.26,1), filter .35s ease;
+  will-change:transform;
+  cursor:pointer;
+}
+.pot-wrap:hover .cauldron-art{
+  filter:drop-shadow(0 24px 24px rgba(20,20,20,.22));
+}
+.cauldron-art{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 18px 16px rgba(20,20,20,.14));
+  animation:potBreath 6s ease-in-out infinite;
+  transition:filter .35s ease;
+}
+@keyframes potBreath{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -6px;rotate:-.25deg}
+}
+
+.steam-card{
+  position:absolute;
+  z-index:2;
+  left:min(52vw, 650px);
+  top:49%;
+  width:min(42vw, 520px);
+  min-height:0;
+  background:var(--card-white);
+  border:1px solid rgba(20,20,20,.14);
+  border-radius:26px;
+  box-shadow:0 22px 48px rgba(20,20,20,.12), 0 4px 12px rgba(20,20,20,.06);
+  display:flex;
+  align-items:center;
+  --card-p:clamp(0, (var(--p) - 0.36) / 0.42, 1);
+  opacity:var(--card-p);
+  transform:
+    translate3d(calc((1 - var(--card-p)) * 10% + var(--s2, 0) * 18px), -50%, 0)
+    scale(calc(0.95 + var(--card-p) * 0.05 + var(--hover) * 0.01));
+  transform-origin:left center;
+  transition:box-shadow .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22,.8,.26,1);
+  will-change:transform,opacity;
+  pointer-events:none;
+}
+.steam-card:hover{
+  border-color:rgba(20,20,20,.34);
+  box-shadow:0 26px 56px rgba(20,20,20,.16), 0 6px 16px rgba(20,20,20,.08);
+}
+.cauldron-stage.is-revealed .steam-card{
+  pointer-events:auto;
+}
+
+.steam-card-inner{
+  width:100%;
+  padding:clamp(22px,2.7vw,38px) clamp(22px,2.8vw,40px);
+  text-align:left;
+  color:var(--ink);
+  --text-p:clamp(0, (var(--p) - 0.42) / 0.36, 1);
+  opacity:var(--text-p);
+  transform:translate3d(12px,0,0) translateY(calc((1 - var(--text-p)) * 14px));
+}
+.steam-eyebrow{
+  font-family:var(--font-display);
+  font-size:clamp(9.5px,.72vw,11px);
+  letter-spacing:.15em;
+  font-weight:700;
+  color:var(--ink);
+  margin:0 0 4px;
+  text-transform:uppercase;
+}
+.steam-card h2{
+  font-family:var(--font-display);
+  font-size:clamp(19px,1.95vw,28px);
+  font-weight:700;
+  line-height:1.06;
+  margin:0 0 clamp(10px,1.2vw,16px);
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.topic-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:clamp(5px,.6vw,9px);
+}
+.topic-list li{
+  display:grid;
+  grid-template-columns:clamp(22px,1.9vw,28px) 1fr;
+  gap:8px;
+  align-items:baseline;
+  padding:5px 8px;
+  border-radius:10px;
+  background:transparent;
+  transition:background .24s ease, transform .24s ease;
+}
+.topic-list li a{
+  display:contents;
+  color:inherit;
+  text-decoration:none;
+}
+.topic-list li:hover{
+  background:rgba(20,20,20,.06);
+  transform:translateX(4px);
+}
+.topic-number{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(13px,1.15vw,17px);
+  line-height:1.1;
+  color:var(--ink);
+}
+.topic-list strong{
+  display:block;
+  font-family:var(--font-display);
+  font-size:clamp(12px,.98vw,14.5px);
+  line-height:1.16;
+  font-weight:700;
+  color:var(--ink);
+}
+.topic-list small{
+  display:block;
+  margin-top:1.5px;
+  font-family:var(--font-body);
+  font-size:clamp(9.8px,.78vw,11.2px);
+  line-height:1.25;
+  color:var(--muted);
+}
+
+
+.research-card .steam-card-inner{padding:clamp(24px,3vw,42px);}
+.research-card .steam-card h2{margin-bottom:16px;}
+.research-question{font-size:clamp(14px,1.15vw,17px);line-height:1.62;color:var(--muted);margin:0;}
+.research-hint{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0;color:#756b60;font-weight:700;}
+@media(max-width:860px){.steam-card{width:min(88vw,520px);}.research-card .steam-card-inner{padding:20px 22px}.research-question{font-size:13px;line-height:1.5}.research-hint{margin-top:12px}}
+
+/* ==================== SAYFA 3: MOR ARKA PLAN + TABU / İSKAMBİL DESTE SAHNESİ ==================== */
+.equipe-track{
+  position:relative;
+  height:560vh;
+  background:#f4e8d2;
+}
+.equipe-sticky{
+  --mx:0;
+  --my:0;
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:clamp(18px,3vh,32px) 0;
+  isolation:isolate;
+}
+
+.equipe-glow{display:none;}
+.global-cursor-glow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9990;
+  background:radial-gradient(620px circle at var(--gx, 50vw) var(--gy, 50vh),
+    rgba(255,255,255,.36),
+    rgba(255,255,255,.11) 45%,
+    rgba(255,255,255,0) 75%);
+  transition:opacity .25s ease;
+}
+.equipe-floaters{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+.equipe-floaters canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.equipe-viewport{
+  position:relative;
+  width:100%;
+  flex:1;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+  padding:12px 0;
+  z-index:3;
+  cursor:grab;
+}
+.equipe-viewport.is-dragging{
+  cursor:grabbing;
+}
+.equipe-rail{
+  position:relative;
+  width:clamp(300px,34vw,450px);
+  height:clamp(390px,56vh,520px);
+  perspective:1100px;
+}
+.story-card{
+  --rx:0deg;
+  --ry:0deg;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:rgba(255, 250, 240, 0.62);
+  backdrop-filter:blur(14px) saturate(115%);
+  -webkit-backdrop-filter:blur(14px) saturate(115%);
+  border:1px solid rgba(255, 250, 240, 0.54);
+  border-radius:28px;
+  padding:clamp(22px,2.6vw,34px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 18px 36px rgba(34,10,42,.16);
+  transform-origin:50% 82%;
+  will-change:transform,opacity;
+  overflow:hidden;
+  cursor:pointer;
+  user-select:none;
+  transition:box-shadow .32s ease, background-color .32s ease;
+}
+.story-card:hover{
+  background:rgba(255, 250, 240, 0.72);
+}
+.story-card:hover{
+  box-shadow:0 26px 48px rgba(34,10,42,.24);
+}
+.story-card.is-active{
+  box-shadow:0 28px 56px rgba(34,10,42,.28);
+}
+.story-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.story-badge{
+  font-family:var(--font-display);
+  font-size:clamp(26px,2.6vw,38px);
+  font-weight:700;
+  color:var(--ink);
+  line-height:1;
+}
+.story-icon{
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 8px rgba(20,20,20,.14));
+  transition:transform .38s cubic-bezier(.22,.8,.26,1);
+}
+.story-card:hover .story-icon{
+  transform:rotate(10deg) scale(1.12);
+}
+.story-card h3{
+  font-family:var(--font-display);
+  font-size:clamp(21px,2vw,29px);
+  font-weight:700;
+  line-height:1.1;
+  margin:18px 0 10px;
+  color:var(--ink);
+}
+.story-card p{
+  font-family:var(--font-body);
+  font-size:clamp(14px,1.05vw,16px);
+  line-height:1.52;
+  color:var(--muted);
+  margin:0;
+}
+.story-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:20px;
+  padding-top:14px;
+  border-top:1px dashed rgba(20,20,20,.18);
+}
+.story-tag{
+  font-family:var(--font-display);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.03em;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(20,20,20,.07);
+  color:var(--ink);
+  transition:background .22s ease, color .22s ease;
+}
+.story-card:hover .story-tag{
+  background:rgba(20,20,20,.12);
+}
+.story-open{color:var(--ink);text-decoration:none;border:1px solid rgba(20,20,20,.25);font-weight:700;}
+.story-open:hover{background:var(--ink)!important;color:#fffaf0;}
+
+/* ==================== 4. SAYFA: NUH'UN GEMİSİ + DALGALAR ==================== */
+.memory-track{position:relative;min-height:460vh;background:#f4e8d2;isolation:isolate;}
+.memory-sticky{--mx:0;--my:0;position:sticky;top:0;min-height:100vh;min-height:100svh;height:100vh;height:100svh;display:block;overflow:hidden;isolation:isolate;}
+.memory-glow{display:none;}
+
+#memoryWaves{position:absolute;z-index:4;left:0;bottom:0;width:100%;height:100%;display:block;pointer-events:none;opacity:.55;}
+
+/* Sol üstten gelen ana yazı bloğu — mavi dalgaların üstünde kalır, asla karışmaz */
+.memory-copy{
+  position:absolute;
+  z-index:8;
+  left:clamp(28px, 5.2vw, 80px);
+  top:5.5%;
+  transform:translate3d(0,0,0);
+  max-width:540px;
+  width:min(46vw, 540px);
+  padding-top:max(4px,env(safe-area-inset-top));
+  text-align:left;
+  opacity:0;
+  will-change:transform,opacity;
+  pointer-events:auto;
+  cursor:pointer;
+}
+.memory-copy h2{font-size:clamp(25px,2.95vw,42px);line-height:1.08;letter-spacing:-.035em;margin:0 0 8px;color:#2c2219;}
+.memory-lead{font-size:clamp(13px,1.02vw,15.5px);line-height:1.42;margin:0 0 7px;color:#3d342a;font-weight:500;}
+.memory-copy p:not(.memory-lead){font-size:12.2px;line-height:1.45;color:#52483d;margin:0 0 6px;}
+
+/* Dalgaların her bir katmanında kutusuz, doğrudan dalga renginin üzerinde okunan 3 madde */
+.memory-wave-items{
+  position:absolute;
+  inset:0;
+  z-index:7;
+  pointer-events:none;
+}
+.memory-wave-item{
+  position:absolute;
+  left:clamp(28px, 5.2vw, 80px);
+  width:min(52vw, 540px);
+  transform:translateY(-50%);
+  padding:4px 0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  opacity:0;
+  pointer-events:auto;
+  cursor:pointer;
+  user-select:none;
+  transition:filter .28s ease;
+}
+.memory-wave-item-head{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.memory-wave-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:rgba(255, 250, 239, 0.22);
+  border:1.5px solid rgba(255, 250, 239, 0.78);
+  color:#fffaf0;
+  font-size:11px;
+  font-weight:700;
+  flex-shrink:0;
+  transition:background-color .28s ease, color .28s ease, transform .28s cubic-bezier(.22,.8,.26,1);
+}
+.memory-wave-item.is-wave-active .memory-wave-num,
+.memory-wave-item:hover .memory-wave-num,
+.memory-wave-item.is-expanded .memory-wave-num{
+  background:#fffaf0;
+  color:#1a4e70;
+  transform:scale(1.12);
+}
+.memory-wave-title{
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:#fffaf0;
+  margin:0;
+  text-shadow:0 1px 10px rgba(10, 30, 46, 0.48);
+  transition:transform .28s ease, text-shadow .28s ease;
+}
+.memory-wave-item.is-wave-active .memory-wave-title,
+.memory-wave-item:hover .memory-wave-title,
+.memory-wave-item.is-expanded .memory-wave-title{
+  text-shadow:0 2px 14px rgba(8, 24, 38, 0.72);
+}
+.memory-wave-desc{
+  margin:4px 0 0 34px;
+  font-size:12.2px;
+  line-height:1.42;
+  color:rgba(255, 252, 245, 0.94);
+  text-shadow:0 1px 8px rgba(10, 30, 46, 0.45);
+  transition:color .28s ease;
+}
+.memory-wave-item.is-wave-active .memory-wave-desc,
+.memory-wave-item:hover .memory-wave-desc,
+.memory-wave-item.is-expanded .memory-wave-desc{
+  color:#ffffff;
+}
+
+.memory-clouds{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  overflow:hidden;
+}
+.memory-cloud{
+  position:absolute;
+  left:var(--cx, 65%);
+  top:var(--cy, 25%);
+  width:var(--cw, 225px);
+  height:auto;
+  opacity:var(--cop, 0.96);
+  filter:brightness(0.95) contrast(1.18) saturate(1.55) drop-shadow(0 10px 20px rgba(74, 148, 178, 0.28));
+  animation:cloudRiseDrift var(--cdur, 22s) ease-in-out infinite;
+  animation-delay:var(--cdel, 0s);
+  will-change:transform,opacity;
+  user-select:none;
+}
+@keyframes cloudRiseDrift{
+  0%{
+    transform:translate3d(0px, 28px, 0) scale(0.96);
+    opacity:0;
+  }
+  16%{
+    opacity:var(--cop, 0.72);
+  }
+  55%{
+    transform:translate3d(var(--cdx, 22px), -26px, 0) scale(1.02);
+    opacity:var(--cop, 0.72);
+  }
+  84%{
+    opacity:var(--cop, 0.72);
+  }
+  100%{
+    transform:translate3d(calc(var(--cdx, 22px) * -0.5), -74px, 0) scale(0.98);
+    opacity:0;
+  }
+}
+@media(max-width:960px){
+  .memory-cloud{
+    width:calc(var(--cw, 210px) * 0.62);
+    opacity:calc(var(--cop, 0.72) * 0.65);
+  }
+}
+.memory-ship{
+  position:absolute;
+  z-index:3;
+  left:0;
+  bottom:15%;
+  width:min(45vw,530px);
+  height:auto;
+  max-height:46vh;
+  object-fit:contain;
+  filter:drop-shadow(0 16px 14px rgba(53,35,15,.26));
+  will-change:transform,opacity;
+  pointer-events:none;
+  user-select:none;
+  image-rendering:auto;
+  opacity:0;
+}
+@media(max-width:960px){
+ .memory-track{min-height:420vh}
+ .memory-copy{left:18px;top:4%;width:min(91vw,540px);max-width:none;}
+ .memory-copy h2{font-size:21px;margin-bottom:4px}
+ .memory-lead{font-size:11.2px;line-height:1.32;margin-bottom:4px}
+ .memory-copy p:not(.memory-lead){font-size:10.2px;line-height:1.32;margin-bottom:4px}
+ .memory-wave-item{left:18px;width:min(88vw,460px);padding:2px 0;}
+ .memory-wave-title{font-size:11px;}
+ .memory-wave-desc{font-size:10.4px;line-height:1.32;margin:3px 0 0 30px;}
+ .memory-ship{width:min(64vw,330px);max-height:28vh;bottom:13%;}
+ #memoryWaves{height:100%}
+}
+@media(prefers-reduced-motion:reduce){.memory-ship,.memory-copy,.memory-wave-item,.memory-glow{will-change:auto;transition:none;opacity:1 !important;transform:none !important;filter:none}}
+
+/* ==================== SAĞ KENAR SAYFA GEÇİŞ NAVİGASYONU ==================== */
+.page-dots{
+  position:fixed;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:10px 7px;
+  border-radius:999px;
+  background:rgba(255,250,239,.82);
+  border:1px solid rgba(20,20,20,.16);
+  backdrop-filter:blur(8px);
+}
+.page-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  border:1.5px solid var(--ink);
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  transition:transform .25s ease, background .25s ease, border-color .25s ease;
+}
+.page-dot.active{
+  background:var(--ink);
+  border-color:var(--ink);
+  transform:scale(1.28);
+}
+
+/* ==================== SAYFALAR ARASI ETKİLEŞİMLİ GEÇİŞ ==================== */
+.scene-wipe{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 50%,
+      rgba(255,250,240,.46) 0%,
+      rgba(246,226,199,.22) 38%,
+      rgba(246,226,199,0) 72%);
+  clip-path:ellipse(0% 0% at 50% 50%);
+  opacity:1;
+  mix-blend-mode:screen;
+  filter:blur(2px);
+}
+.scene-wipe.play{animation:sceneBloom .88s cubic-bezier(.2,.72,.22,1) both}
+.scene-wipe.play.reverse{animation-name:sceneBloomReverse}
+@keyframes sceneBloom{
+  0%{clip-path:ellipse(0% 0% at 50% 50%);opacity:0;filter:blur(8px)}
+  35%{opacity:.9;filter:blur(2px)}
+  100%{clip-path:ellipse(125% 115% at 50% 50%);opacity:0;filter:blur(10px)}
+}
+@keyframes sceneBloomReverse{
+  0%{clip-path:ellipse(0% 0% at 50% 50%);opacity:0;filter:blur(8px)}
+  35%{opacity:.72;filter:blur(3px)}
+  100%{clip-path:ellipse(125% 115% at 50% 50%);opacity:0;filter:blur(10px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .scene-wipe{display:none}
+  .chapter-sticky::before{transform:none}
+}
+
+/* ==================== MOBİL UYUMLULUK ==================== */
+@media(max-width:860px){
+  .brand-title{width:clamp(220px,68vw,340px);max-height:36vh}
+  .chapter-track{height:240vh}
+  .cauldron-stage{height:92svh;min-height:560px}
+  .pot-steam-wrap{height:125vh;bottom:65%}
+  .steam-ribbon{--w:190px}
+  .pot-wrap{
+    --s1:clamp(0, calc(var(--p) / 0.42), 1);
+    --s2:clamp(0, calc((var(--p) - 0.42) / 0.58), 1);
+    --sc:calc((1 - var(--s1)) * 1.16 + var(--s1) * (1 - var(--s2)) * 1.48 + var(--s2) * 1.27);
+    left:0;
+    bottom:0;
+    width:min(82vw,430px);
+    transform:
+      translate3d(
+        calc((1 - var(--s2)) * (50vw - 50% * var(--sc)) - var(--s2) * 36%),
+        calc((1 - var(--s1)) * 115% + var(--s1) * (1 - var(--s2)) * (-50vh + 50% * var(--sc) + 12%) + var(--s2) * 26%),
+        0
+      )
+      scale(var(--sc));
+  }
+  .steam-card{
+    left:50%;
+    top:39%;
+    width:min(90vw,460px);
+    min-height:auto;
+    border-radius:22px;
+    transform:
+      translate3d(calc(-50% + var(--s2, 0) * 10px), calc(-50% + (1 - var(--card-p)) * 14%), 0)
+      scale(calc(0.94 + var(--card-p) * 0.06));
+  }
+  .steam-card-inner{
+    padding:15px 17px;
+  }
+  .steam-card h2{font-size:18px;margin-bottom:8px}
+  .topic-list{gap:4px}
+  .topic-list strong{font-size:11.5px}
+  .topic-list small{font-size:9.2px}
+  .equipe-track{height:460vh}
+  .equipe-rail{width:min(82vw,380px);height:clamp(370px,54vh,460px)}
+  .page-dots{right:10px;padding:8px 5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cauldron-art,.steam-ribbon{animation:none;opacity:.35}
+}
+
+/* ==================== 5. SAYFA: KAPI EŞİĞİ ==================== */
+.door-track{
+  position:relative;
+  height:430vh;
+  background:#d8cbb8;
+  isolation:isolate;
+}
+.door-sticky{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  overflow:hidden;
+  isolation:isolate;
+  background:#d8cbb8;
+}
+.door-world{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.door-closed,
+.door-open{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:max(100vw,114.6vh);
+  height:auto;
+  max-width:none;
+  transform:translate(-50%,-50%);
+  user-select:none;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.door-closed{
+  z-index:2;
+  opacity:1;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.24));
+}
+.door-open{
+  z-index:4;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.82);
+  transform-origin:50% 50%;
+  filter:brightness(.9);
+}
+.door-knocker{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:23vh;
+  width:clamp(160px,20vw,320px);
+  height:auto;
+  overflow:visible;
+  transform:translateX(-50%);
+  transform-origin:50% 0;
+  pointer-events:none;
+  will-change:transform;
+  filter:drop-shadow(0 5px 3px rgba(0,0,0,.22));
+}
+.door-knocker .knocker-swing{
+  transform-origin:50px 31px;
+  transform-box:view-box;
+  will-change:transform;
+}
+.door-hand{
+  position:absolute;
+  z-index:6;
+  left:50%;
+  top:62%;
+  width:clamp(350px,56vw,850px);
+  height:auto;
+  max-width:none;
+  transform:translate(-50%,-30%);
+  transform-origin:50% 50%;
+  opacity:1;
+  user-select:none;
+  pointer-events:none;
+  will-change:transform,opacity;
+  filter:drop-shadow(0 18px 24px rgba(25,9,0,.18));
+}
+.door-scroll-hint{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  color:#fff2df;
+  background:rgba(35,12,2,.48);
+  border:1px solid rgba(255,240,220,.3);
+  border-radius:999px;
+  padding:10px 17px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  backdrop-filter:blur(8px);
+  transition:opacity .3s ease;
+}
+.door-interior-glow{
+  position:absolute;
+  z-index:3;
+  inset:-20%;
+  opacity:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 52%,rgba(153,82,34,.24),rgba(38,13,3,0) 55%);
+  transition:opacity .2s linear;
+}
+@media (orientation:portrait){
+  .door-knocker{top:29.5vh;width:clamp(150px,58vw,230px)}
+  .door-hand{width:92vw;top:55%}
+  .door-scroll-hint{bottom:16px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .door-closed,.door-open,.door-hand,.door-knocker{will-change:auto}
+}
+
+
+/* 5. SAYFA · KAPI EŞİĞİ */
+.door-track{position:relative;height:460vh;background:#d8cbb8;isolation:isolate}
+.door-sticky{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;isolation:isolate;background:#d8cbb8;perspective:1800px}
+.door-world{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:#d8cbb8;}
+.door-portal{position:absolute;z-index:1;left:50%;top:50%;width:max(112vw,128vh);height:auto;max-width:none;opacity:0;transform:translate(-50%,-50%) scale(.84);transform-origin:50% 50%;will-change:transform,opacity}
+.door-closed{position:absolute;z-index:3;left:50%;top:50%;width:max(112vw,128vh);height:auto;max-width:none;transform:translate(-50%,-50%) rotateY(0deg);transform-origin:86% 50%;backface-visibility:hidden;will-change:transform,opacity;filter:drop-shadow(16px 14px 22px rgba(0,0,0,.25))}
+.door-knocker{position:absolute;z-index:5;left:50%;top:10vh;width:clamp(150px,18vw,255px);height:auto;overflow:visible;transform:translateX(-50%);transform-origin:50% 0;pointer-events:none;will-change:opacity;filter:drop-shadow(0 5px 3px rgba(0,0,0,.25))}
+.door-knocker .knocker-swing{transform-origin:50px 31px;transform-box:view-box;will-change:transform}
+.door-hand{position:absolute;z-index:6;left:50%;top:64%;width:clamp(440px,58vw,900px);height:auto;max-width:none;transform:translate(-50%,-30%);transform-origin:50% 50%;opacity:1;pointer-events:none;user-select:none;will-change:transform,opacity;filter:drop-shadow(0 16px 22px rgba(20,7,0,.2))}
+.door-interior-glow{position:absolute;z-index:2;inset:-25%;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,rgba(205,133,73,.23),rgba(38,13,3,0) 58%)}
+.door-scroll-hint{position:absolute;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);color:#fff2df;background:rgba(35,12,2,.55);border:1px solid rgba(255,240,220,.3);border-radius:999px;padding:10px 17px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(8px);transition:opacity .3s ease}
+@media(max-width:700px){.door-closed,.door-portal{width:max(150vw,145vh)}.door-hand{width:96vw;top:57%}.door-knocker{top:17vh;width:clamp(140px,44vw,210px)}.door-scroll-hint{bottom:16px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.door-closed,.door-portal,.door-hand,.door-knocker{will-change:auto}}
+
+
+/* v36: Metinler solda, sade ve kutusuz; aşure taşıyan el sağa çekilir */
+.door-content{
+ position:absolute;z-index:8;left:4.5vw;top:5vh;transform:none;width:min(43vw,660px);
+ color:#3d342a;opacity:0;pointer-events:none;will-change:opacity;display:block;
+ text-align:left;text-shadow:none;
+}
+.door-content-intro{margin:0 0 2.8vh;text-align:left;font-family:'Gotham',Arial,Helvetica,sans-serif;font-size:clamp(10px,.82vw,12px);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#756b60}
+.door-content article{padding:0;margin:0 0 2.4vh;background:transparent;border:0;border-radius:0;backdrop-filter:none;box-shadow:none;text-align:left}
+.door-content article h2{font-family:'Gotham',Arial,Helvetica,sans-serif;font-size:clamp(18px,1.65vw,23px);font-weight:700;line-height:1.2;margin:0 0 7px;color:#2c2219;text-align:left}
+.door-content p{font-family:'Gotham',Arial,Helvetica,sans-serif;font-size:clamp(11px,.88vw,13px);font-weight:400;line-height:1.42;margin:0;color:#52483d;text-align:left}
+@media(max-width:700px){
+ .door-page-title{font-size:clamp(25px,6vw,34px);color:#2c2219}
+ .door-content{left:5vw;top:3vh;width:90vw;max-height:62vh;overflow:hidden}
+ .door-content-intro{font-size:9px;margin-bottom:1.4vh}
+ .door-content article{margin-bottom:1.25vh}
+ .door-content article h2{font-size:clamp(15px,3.6vw,18px);margin-bottom:4px}
+ .door-content p{font-size:9px;line-height:1.25}
+ .door-hand{z-index:6;top:72%;width:88vw}
+}
+
+
+
+/* 5. Sayfa başlığı (metinle birlikte, metnin üstünde) */
+.door-page-heading{
+  position:relative;
+  margin:0 0 18px;
+  padding:0 0 12px;
+  border-bottom:1px solid rgba(110, 66, 36, 0.22);
+  text-align:left;
+}
+.door-page-kicker{
+  display:block;
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:#8f552d;
+  font-weight:700;
+  margin-bottom:2px;
+}
+.door-page-title{
+  margin:0;
+  font-size:clamp(27px, 3.4vw, 42px);
+  font-weight:800;
+  line-height:1.08;
+  color:#2c2219;
+  font-family:'Gotham',Arial,Helvetica,sans-serif;
+  font-weight:800;
+  letter-spacing:-0.025em;
+  white-space:normal;
+  text-shadow:none;
+  display:block;
+  visibility:visible;
+  opacity:1;
+}
+
+/* ==================== 6. SAYFA: BENZER MALZEMELER, FARKLI ANLAMLAR ==================== */
+.cultures-track{
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  padding:clamp(72px, 10vh, 118px) clamp(20px, 5vw, 56px);
+  background:#e2956b;
+  color:#362014;
+  overflow-x:hidden;
+  overflow-y:hidden;
+  isolation:isolate;
+}
+.cultures-inner{
+  max-width:1040px;
+  margin:0 auto;
+}
+.cultures-header{
+  text-align:center;
+  max-width:740px;
+  margin:0 auto clamp(40px, 6vh, 64px);
+}
+.cultures-kicker{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:#8c4f28;
+  margin-bottom:10px;
+}
+.cultures-title{
+  margin:0 0 14px;
+  font-size:clamp(28px, 4.2vw, 46px);
+  line-height:1.12;
+  color:#2d180d;
+  letter-spacing:-0.02em;
+}
+.cultures-lead{
+  margin:0;
+  font-size:clamp(15px, 1.35vw, 18px);
+  line-height:1.68;
+  color:#583a28;
+}
+.cultures-cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(18px, 2.8vw, 30px);
+  margin-bottom:clamp(42px, 6vh, 64px);
+}
+.culture-card{
+  background:rgba(255, 252, 246, 0.92);
+  border:1px solid rgba(122, 78, 46, 0.16);
+  border-radius:22px;
+  padding:clamp(22px, 2.6vw, 32px);
+  box-shadow:0 14px 34px rgba(58, 32, 14, 0.08);
+  transition:transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.culture-card:hover{
+  box-shadow:0 18px 40px rgba(58, 32, 14, 0.13);
+}
+.culture-card.culture-finding{
+  background:linear-gradient(135deg, #fffaf0 0%, #f3e4cc 100%);
+  border-color:rgba(145, 86, 42, 0.28);
+}
+.culture-tag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:#8f4c24;
+  background:rgba(186, 118, 62, 0.12);
+  padding:5px 11px;
+  border-radius:999px;
+  margin-bottom:12px;
+}
+.culture-card h3{
+  margin:0 0 10px;
+  font-size:clamp(20px, 2vw, 25px);
+  color:#2d180d;
+}
+.culture-card p{
+  margin:0;
+  font-size:15px;
+  line-height:1.68;
+  color:#4f3423;
+}
+/* Yanlardan kayarak gelme animasyonu */
+.cultures-reveal{
+  opacity:0;
+  will-change:transform, opacity;
+  transition:transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cultures-reveal[data-side="left"]{transform:translateX(-64px)}
+.cultures-reveal[data-side="right"]{transform:translateX(64px)}
+.cultures-reveal[data-side="center"]{transform:translateY(28px)}
+.cultures-reveal.is-visible{
+  opacity:1;
+  transform:translate(0, 0);
+}
+
+/* Üç kâse etkileşim alanı */
+.bowls-section{
+  background:rgba(255, 252, 245, 0.88);
+  border:1px solid rgba(122, 78, 46, 0.18);
+  border-radius:26px;
+  padding:clamp(24px, 3.2vw, 38px);
+  box-shadow:0 16px 40px rgba(58, 32, 14, 0.08);
+}
+.bowls-heading{
+  margin:0 0 22px;
+  font-size:clamp(20px, 2.2vw, 26px);
+  color:#2d180d;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:10px;
+}
+.bowls-sub{
+  font-size:13px;
+  font-weight:500;
+  color:#8a5d3e;
+}
+.bowls-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+.bowl-btn{
+  appearance:none;
+  border:1.5px solid rgba(122, 78, 46, 0.18);
+  background:#faf4e8;
+  border-radius:18px;
+  padding:18px 14px;
+  cursor:pointer;
+  text-align:center;
+  transition:transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  color:inherit;
+  font-family:inherit;
+}
+.bowl-btn:hover{
+  transform:translateY(-3px);
+  border-color:#9e5f30;
+  background:#fffaf0;
+}
+.bowl-btn.is-selected{
+  background:#fffdf8;
+  border-color:#8a451c;
+  box-shadow:0 10px 26px rgba(90, 48, 18, 0.14);
+}
+.bowl-visual{
+  position:relative;
+  height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+}
+.bowl-icon{
+  object-fit:contain;
+  filter:drop-shadow(0 6px 10px rgba(45, 24, 10, 0.16));
+}
+.bowl-icon.main{width:84px;height:84px;z-index:2;}
+.bowl-name{
+  display:block;
+  font-size:17px;
+  font-weight:700;
+  color:#2d180d;
+  margin-bottom:3px;
+}
+.bowl-origin{
+  display:block;
+  font-size:12.5px;
+  color:#7a5337;
+}
+.bowl-detail{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:16px;
+  padding:18px 20px;
+  border-radius:16px;
+  background:#f3e9d7;
+  border:1px solid rgba(122, 78, 46, 0.14);
+}
+.bowl-detail-label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:#8a4f26;
+  margin-bottom:6px;
+}
+.bowls-pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin:0 0 18px;
+}
+.bowl-page-btn{
+  appearance:none;
+  border:1px solid rgba(122, 78, 46, 0.28);
+  border-radius:999px;
+  background:#faf4e8;
+  color:#5d351d;
+  padding:9px 17px;
+  font-family:inherit;\n  font-size:12px;\n  font-weight:600;\n  line-height:1.2;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.bowl-page-btn:hover:not(:disabled){background:#fffaf0;border-color:#8a451c}
+.bowl-page-btn:disabled{opacity:.35;cursor:default}
+.bowls-page-status{font-size:12px;color:#8a5d3e;font-weight:600;min-width:30px;text-align:center}
+.bowls-note{
+  margin:14px 2px 0;
+  color:#795b45;
+  font-size:12px;
+  line-height:1.55;
+  text-align:center;
+}
+.bowl-detail p{
+  margin:0;
+  font-size:14px;
+  line-height:1.58;
+  color:#3c2517;
+}
+@media(max-width:860px){
+  .cultures-cards{grid-template-columns:1fr}
+  .bowls-grid{grid-template-columns:1fr}
+  .bowl-detail{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .bowls-section{padding:18px 14px}
+  .bowls-grid{gap:8px}
+  .bowl-btn{padding:13px 7px;border-radius:14px}
+  .bowl-visual{height:58px}
+  .bowl-icon.main{width:46px;height:46px}
+  .bowl-icon.accent-a,.bowl-icon.accent-b{width:27px;height:27px}
+  .bowl-name{font-size:13px}
+  .bowl-origin{font-size:10px;line-height:1.35}
+  .bowl-detail{padding:15px}
+  .bowls-sub{display:block;width:100%}
+}
+@media(prefers-reduced-motion: reduce){
+  .cultures-reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ==================== 6. SAYFA: TAM EKRAN ETKİLEŞİMLİ SAHNE (SCROLL KATMANLARI) ==================== */
+.community-track{
+  position:relative;
+  height:360vh;
+  width:100%;
+  background:#fcefe2;
+  isolation:isolate;
+}
+.community-sticky{
+  position:sticky;
+  top:0;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  background:#fcefe2;
+}
+.community-full-stage{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.community-layer{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  user-select:none;
+  -webkit-user-drag:none;
+  pointer-events:none;
+  will-change:transform, opacity;
+  transform-origin:center center;
+}
+.community-layer.layer-bg{
+  z-index:1;
+  opacity:1;
+}
+.community-layer.layer-kazan{
+  z-index:2;
+  opacity:0;
+  transform:translate3d(0, 72px, 0) scale(0.94);
+}
+.community-layer.layer-kase{
+  z-index:3;
+  opacity:0;
+  transform:translate3d(0, 52px, 0) scale(0.96);
+}
+.community-layer.layer-kadin-sol{
+  z-index:4;
+  opacity:0;
+  transform:translate3d(-90px, 24px, 0);
+}
+.community-layer.layer-kadin-orta{
+  z-index:5;
+  opacity:0;
+  transform:translate3d(0, -76px, 0);
+}
+.community-layer.layer-kadin-sag{
+  z-index:6;
+  opacity:0;
+  transform:translate3d(90px, 24px, 0);
+}
+.community-scroll-hint{
+  position:absolute;
+  left:50%;
+  bottom:28px;
+  transform:translateX(-50%);
+  z-index:10;
+  padding:10px 20px;
+  border-radius:999px;
+  background:rgba(46, 26, 14, 0.72);
+  color:#fff5ea;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:0.02em;
+  pointer-events:none;
+  transition:opacity 0.35s ease, transform 0.35s ease;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+.community-scroll-hint.is-hidden{
+  opacity:0;
+  transform:translateX(-50%) translateY(10px);
+}
+@media(prefers-reduced-motion: reduce){
+  .community-layer{
+    opacity:1 !important;
+    transform:none !important;
+  }
+  .community-scroll-hint{display:none}
+}
+/* ==================== SAYFALAR ARASI SMOOTH GEÇİŞ ==================== */
+#ponponSectionTransition{
+  position:fixed;
+  inset:0;
+  z-index:9400;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 48%, #f7d65e 0%, #f1be2e 58%, #e2a517 100%);
+  clip-path:inset(100% 0% 0% 0% round 46px 46px 0 0);
+  opacity:0;
+  transform:translate3d(0, 18px, 0);
+  will-change:clip-path,opacity,transform;
+}
+
+/* ==================== SON SAYFA YATAY KAYDIRMA & SADE TASARIM GÜNCELLEMESİ ==================== */
+.cultures-track{
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:100vw !important;
+  min-height:100vh !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  padding:clamp(32px, 5vh, 56px) clamp(20px, 4vw, 48px) !important;
+  background:#e2956b !important;
+  overflow-x:hidden !important;
+}
+.cultures-track .cultures-inner{
+  width:100% !important;
+  max-width:1040px !important;
+  margin:0 auto !important;
+}
+.cultures-track .cultures-header{
+  margin:0 auto clamp(16px, 2.5vh, 28px) !important;
+}
+.cultures-track .bowls-section{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  width:100% !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+}
+.cultures-track .bowls-heading{
+  justify-content:center;
+  text-align:center;
+  margin-bottom:6px;
+}
+.cultures-track .bowls-grid{
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:100% !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  gap:1.6rem !important;
+  overflow-x:auto !important;
+  scroll-snap-type:x mandatory !important;
+  scroll-behavior:smooth !important;
+  -webkit-overflow-scrolling:touch;
+  padding:1.4rem 18vw 1.4rem !important;
+  margin:0 0 14px !important;
+  scrollbar-width:none;
+}
+.cultures-track .bowls-grid::-webkit-scrollbar{
+  display:none;
+}
+.cultures-track .bowls-pagination{
+  display:none !important;
+}
+.cultures-track .bowl-btn{
+  flex:0 0 280px !important;
+  scroll-snap-align:center !important;
+  appearance:none;
+  border:none !important;
+  outline:none !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  padding:8px 8px !important;
+  cursor:pointer;
+  text-align:center;
+  transform:scale(0.76);
+  opacity:0.46;
+  transition:transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease !important;
+  color:inherit;
+  font-family:inherit;
+}
+.cultures-track .bowl-btn[hidden]{
+  display:block !important;
+}
+.cultures-track .bowl-btn:hover{
+  opacity:0.88;
+  transform:scale(0.86);
+  background:transparent !important;
+  border:none !important;
+}
+.cultures-track .bowl-btn.is-selected{
+  opacity:1 !important;
+  transform:scale(1.1) !important;
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.cultures-track .bowl-btn .bowl-visual{
+  height:auto !important;
+  min-height:175px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+}
+.cultures-track .bowl-btn .bowl-icon.main{
+  width:205px !important;
+  height:205px !important;
+  max-width:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 14px 22px rgba(45, 24, 10, 0.24));
+  transition:transform 0.35s ease;
+}
+.cultures-track .bowl-btn.is-selected .bowl-icon.main:hover{
+  transform:scale(1.05);
+}
+/* Yazıların çerçeve ve stroke'larını tamamen kaldır */
+.cultures-track .cultures-title,
+.cultures-track .bowls-heading,
+.cultures-track .bowls-sub,
+.cultures-track .bowl-name,
+.cultures-track .bowl-origin,
+.cultures-track .bowl-detail,
+.cultures-track .bowl-detail-item,
+.cultures-track .bowl-detail-label,
+.cultures-track .bowl-detail p,
+.cultures-track .bowls-note{
+  border:none !important;
+  outline:none !important;
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
+}
+.cultures-track .bowl-name{
+  font-size:1.25rem !important;
+  font-weight:700;
+  color:#2d180d;
+  margin-bottom:2px;
+}
+.cultures-track .bowl-origin{
+  font-size:0.9rem !important;
+  color:#4f2d18;
+}
+.cultures-track .bowl-detail{
+  background:rgba(255, 250, 242, 0.84) !important;
+  border:none !important;
+  box-shadow:none !important;
+  max-width:960px;
+  margin:0 auto;
+  padding:16px 20px !important;
+  border-radius:18px;
+}
+@media(max-width:700px){
+  .cultures-track .bowls-grid{
+    padding:1.2rem 14vw 1.4rem !important;
+    gap:1.1rem !important;
+  }
+  .cultures-track .bowl-btn{
+    flex:0 0 220px !important;
+  }
+  .cultures-track .bowl-btn .bowl-icon.main{
+    width:165px !important;
+    height:165px !important;
+  }
+}
+
+
+/* ==================== SON SAYFA GÜNCELLEMELERİ ==================== */
+.cultures-track{
+  background:#f2e7d5 !important;
+  color:#2d180d !important;
+  padding:clamp(42px, 6vh, 72px) clamp(20px, 5vw, 56px) !important;
+}
+.cultures-track .cultures-header{
+  display:none !important;
+}
+.cultures-track .bowls-heading{
+  font-size:clamp(24px, 2.6vw, 31px) !important;
+  color:#2d180d !important;
+  margin-bottom:10px !important;
+}
+.cultures-track .bowls-sub{
+  font-size:15px !important;
+  color:#6b462c !important;
+}
+.cultures-track .bowl-btn{
+  flex:0 0 320px !important;
+}
+.cultures-track .bowl-btn.is-selected{
+  transform:scale(1.12) !important;
+}
+.cultures-track .bowl-btn .bowl-visual{
+  min-height:230px !important;
+  margin-bottom:12px !important;
+}
+.cultures-track .bowl-btn .bowl-icon.main{
+  width:265px !important;
+  height:265px !important;
+  filter:drop-shadow(0 10px 18px rgba(45, 24, 10, 0.22)) !important;
+}
+.cultures-track .bowl-name{
+  font-size:1.45rem !important;
+  color:#2d180d !important;
+}
+.cultures-track .bowl-origin{
+  font-size:1.05rem !important;
+  color:#5a3924 !important;
+}
+/* Metinlerin etrafındaki kutuyu tamamen kaldır */
+.cultures-track .bowl-detail{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  outline:none !important;
+  padding:16px 0 !important;
+  gap:24px !important;
+}
+.cultures-track .bowl-detail-label{
+  font-size:13px !important;
+  color:#7a4420 !important;
+  margin-bottom:8px !important;
+}
+.cultures-track .bowl-detail p{
+  font-size:16.5px !important;
+  line-height:1.65 !important;
+  color:#2f1b0f !important;
+}
+.cultures-track .bowls-note{
+  font-size:14px !important;
+  color:#6b4b34 !important;
+}
+@media(max-width:700px){
+  .cultures-track .bowl-btn{
+    flex:0 0 260px !important;
+  }
+  .cultures-track .bowl-btn .bowl-visual{
+    min-height:185px !important;
+  }
+  .cultures-track .bowl-btn .bowl-icon.main{
+    width:210px !important;
+    height:210px !important;
+  }
+}
+
+/* ==================== 04 — KAZANDAN KÂSEYE (YATAY SAYFA) ==================== */
+.kk-section{
+  position:relative;
+  background:#f4e8d2;
+  color:#141414;
+  padding:clamp(56px,7vw,92px) 0 clamp(48px,6vw,78px);
+  overflow:hidden;
+  border-top:1px solid rgba(20,20,20,0.10);
+  font-family:var(--font-body, 'Gotham', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+/* 8. Sayfa alt dekoratif meyveler (düşük opaklık, az sayı) */
+.kk-bottom-fruits{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:210px;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.kk-bottom-fruits img{
+  position:absolute;
+  bottom:10px;
+  opacity:0.24;
+  filter:saturate(0.92);
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.kk-bottom-fruits .kk-f1{ left:3%; width:120px; transform:rotate(-14deg); bottom:14px; }
+.kk-bottom-fruits .kk-f2{ left:18%; width:94px; transform:rotate(12deg); bottom:34px; }
+.kk-bottom-fruits .kk-f3{ left:36%; width:104px; transform:rotate(-8deg); bottom:8px; }
+.kk-bottom-fruits .kk-f4{ left:55%; width:110px; transform:rotate(16deg); bottom:22px; }
+.kk-bottom-fruits .kk-f5{ left:73%; width:90px; transform:rotate(-18deg); bottom:38px; }
+.kk-bottom-fruits .kk-f6{ right:4%; width:118px; transform:rotate(10deg); bottom:12px; }
+
+.kk-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+.kk-inner{
+  position:relative;
+  z-index:1;
+}
+.kk-topbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  max-width:1320px;
+  margin:0 auto clamp(20px,3vw,32px);
+  padding:0 clamp(20px,5vw,64px);
+}
+.kk-title-group{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.kk-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  background:#141414;
+  color:#fffaf0;
+  font-size:16px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.kk-title-group h2{
+  margin:0;
+  font-size:clamp(22px,3vw,34px);
+  font-weight:700;
+  line-height:1.15;
+  color:#141414;
+  letter-spacing:-0.02em;
+}
+.kk-title-group span{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#8b4a26;
+  margin-bottom:2px;
+}
+.kk-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.kk-arrow{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:1px solid rgba(20,20,20,0.2);
+  background:#fffaf0;
+  color:#141414;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .2s ease;
+}
+.kk-arrow:hover{
+  background:#141414;
+  color:#fffaf0;
+  transform:translateY(-1px);
+}
+.kk-hint{
+  font-size:12.5px;
+  font-weight:600;
+  color:#47413c;
+  margin-right:6px;
+}
+
+/* Quick Jump Pills */
+.kk-nav{
+  display:flex;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  gap:8px;
+  max-width:1320px;
+  margin:0 auto clamp(18px,2.5vw,28px);
+  padding:4px clamp(20px,5vw,64px) 8px;
+  scrollbar-width:none;
+}
+.kk-nav::-webkit-scrollbar{display:none}
+.kk-nav button{
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 15px;
+  border-radius:999px;
+  background:#fffaf0;
+  border:1px solid rgba(20,20,20,0.14);
+  color:#141414;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.kk-nav button b{
+  color:#8b4a26;
+  font-weight:800;
+}
+.kk-nav button:hover,
+.kk-nav button.is-active{
+  background:#141414;
+  color:#fffaf0;
+}
+.kk-nav button:hover b,
+.kk-nav button.is-active b{
+  color:#f4c57d;
+}
+
+/* Horizontal Scroll Track */
+.kk-hscroll{
+  position:relative;
+  display:flex;
+  align-items:stretch;
+  gap:clamp(24px,3vw,40px);
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding:28px clamp(20px,6vw,72px) 38px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#8b4a26 rgba(20,20,20,0.08);
+}
+.kk-hscroll::-webkit-scrollbar{height:8px}
+.kk-hscroll::-webkit-scrollbar-track{background:rgba(20,20,20,0.07);border-radius:999px;margin:0 48px}
+.kk-hscroll::-webkit-scrollbar-thumb{background:#8b4a26;border-radius:999px}
+
+/* Horizontal timeline connector line — image nodes centered, cards reveal on hover/click without shifting the line or vertical scroll */
+.kk-hscroll{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  padding:40px clamp(16px,4vw,48px) 280px;
+  min-height:440px;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#8b4a26 rgba(20,20,20,0.08);
+}
+
+.kk-panel{
+  position:relative;
+  flex:1 1 0;
+  max-width:190px;
+  min-width:128px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  z-index:1;
+}
+.kk-panel.is-open,
+.kk-panel:hover{
+  z-index:10;
+}
+.kk-panel::before{
+  content:"";
+  position:absolute;
+  top:52px;
+  left:0;
+  right:0;
+  height:2px;
+  background:rgba(139,74,38,0.42);
+  z-index:0;
+  pointer-events:none;
+}
+.kk-panel:first-child::before{left:50%}
+.kk-panel:last-child::before{right:50%}
+
+.kk-node-wrap{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-bottom:0;
+}
+.kk-node{
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  background:#fffaf0;
+  border:3px solid #f4e8d2;
+  box-shadow:0 0 0 2px rgba(139,74,38,0.28), 0 10px 24px rgba(20,20,20,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  cursor:pointer;
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  outline:none;
+  transform-origin:center center;
+}
+.kk-node img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 8px rgba(20,20,20,0.12));
+  transition:transform .28s ease;
+}
+.kk-node:hover,
+.kk-node:focus-visible,
+.kk-panel.is-open .kk-node{
+  transform:scale(1.12);
+  border-color:#8b4a26;
+  box-shadow:0 0 0 4px rgba(139,74,38,0.18), 0 16px 32px rgba(20,20,20,0.16);
+}
+.kk-node-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:#47413c;
+  background:rgba(255,250,240,0.88);
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid rgba(139,74,38,0.16);
+  white-space:nowrap;
+  transition:background .25s ease, color .25s ease;
+}
+.kk-panel.is-open .kk-node-label,
+.kk-panel:hover .kk-node-label{
+  background:#141414;
+  color:#fffaf0;
+  border-color:#141414;
+}
+
+.kk-card{
+  position:absolute;
+  top:calc(100% + 14px);
+  left:50%;
+  transform:translateX(-50%);
+  background:#fffaf0;
+  border:1px solid rgba(20,20,20,0.12);
+  border-radius:24px;
+  padding:clamp(18px,2.2vw,24px) clamp(20px,2.4vw,28px);
+  box-shadow:0 16px 40px rgba(68,46,24,0.14);
+  display:block;
+  width:clamp(260px,28vw,340px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .26s ease, transform .28s ease, visibility .26s ease;
+  z-index:20;
+}
+.kk-panel:first-child .kk-card{
+  left:0;
+  transform:translateX(0);
+}
+.kk-panel:last-child .kk-card{
+  left:auto;
+  right:0;
+  transform:translateX(0);
+}
+.kk-panel.is-open .kk-card,
+.kk-panel:hover .kk-card{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%);
+  pointer-events:auto;
+}
+.kk-panel:first-child.is-open .kk-card,
+.kk-panel:first-child:hover .kk-card,
+.kk-panel:last-child.is-open .kk-card,
+.kk-panel:last-child:hover .kk-card{
+  transform:translateX(0);
+}
+.kk-card--intro{
+  text-align:left;
+}
+.kk-card--dark{
+  background:#141414;
+  color:#fffaf0;
+  border-color:rgba(255,250,240,0.12);
+}
+.kk-kicker{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#8b4a26;
+  margin-bottom:8px;
+}
+.kk-card--dark .kk-kicker{color:#f4c57d}
+.kk-card h3{
+  font-size:clamp(19px,2vw,24px);
+  font-weight:700;
+  line-height:1.25;
+  margin:0 0 10px;
+  color:#141414;
+}
+.kk-card--dark h3{color:#fffaf0}
+.kk-card p{
+  font-size:14.5px;
+  line-height:1.6;
+  color:#47413c;
+  margin:0;
+}
+.kk-card--dark p{color:rgba(255,250,240,0.88)}
+.kk-finding-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+.kk-finding-pill{
+  background:rgba(255,250,240,0.08);
+  border:1px solid rgba(255,250,240,0.15);
+  border-radius:14px;
+  padding:12px 14px;
+}
+.kk-finding-pill strong{
+  display:block;
+  font-size:13px;
+  color:#f4c57d;
+  margin-bottom:4px;
+}
+.kk-finding-pill span{
+  font-size:12px;
+  color:rgba(255,250,240,0.82);
+}
+
+@media (max-width:760px){
+  .kk-hscroll{justify-content:flex-start;min-height:380px;padding-bottom:260px}
+  .kk-panel{flex:0 0 118px;min-width:118px}
+  .kk-node{width:84px;height:84px;padding:10px}
+  .kk-panel::before{top:42px}
+  .kk-card{width:min(82vw,300px)}
+  .kk-finding-grid{grid-template-columns:1fr}
+  .kk-hint{display:none}
+}
+
+
+/* ==================== 9. SAYFA: PAYLAŞMANIN RİTÜELİ ==================== */
+.ritual-section{
+ position:relative;
+ width:100%;
+ height:100vh;
+ min-height:100vh;
+ max-height:100vh;
+ background:var(--paper);
+ color:var(--ink);
+ padding:0;
+ overflow:hidden;
+ border-top:1px solid rgba(20,20,20,.08);
+}
+.ritual-inner{
+ position:relative;
+ width:100%;
+ height:100%;
+ max-width:none;
+ margin:0;
+ z-index:2;
+}
+.ritual-map-stage{
+ position:relative;
+ width:100%;
+ height:100%;
+ max-width:none;
+ margin:0;
+ border-radius:0;
+ overflow:hidden;
+ background:var(--paper);
+ border:none;
+}
+.ritual-map-img{
+ position:absolute;
+ inset:-3%;
+ width:106%;
+ height:106%;
+ object-fit:cover;
+ object-position:center;
+ pointer-events:none;
+ user-select:none;
+ z-index:1;
+ transform:translate3d(0,0,0) scale(1.02);
+ transition:transform .18s ease-out;
+ will-change:transform;
+}
+.ritual-header{
+ position:absolute;
+ top:clamp(28px,5vh,54px);
+ left:clamp(24px,5vw,64px);
+ z-index:4;
+ max-width:640px;
+ margin:0;
+ pointer-events:none;
+}
+.ritual-title{
+ font-family:var(--font-display);
+ font-size:clamp(30px,4.2vw,54px);
+ font-weight:800;
+ line-height:1.05;
+ letter-spacing:-.025em;
+ color:var(--ink);
+ margin:0;
+ text-shadow:0 2px 14px rgba(255,250,240,.85);
+}
+.ritual-pins-overlay{
+ position:absolute;
+ inset:0;
+ z-index:3;
+ width:100%;
+ height:100%;
+ display:block;
+ padding:0;
+}
+.ritual-pin{
+ position:absolute;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+ gap:10px;
+ text-decoration:none;
+ color:var(--ink);
+ transform:translate(-50%,-50%);
+ transition:transform .32s cubic-bezier(.22,1,.36,1);
+ cursor:pointer;
+}
+.ritual-pin--dergah{
+ left:22%;
+ top:39%;
+}
+.ritual-pin--ev{
+ left:50%;
+ top:68%;
+}
+.ritual-pin--kamusal{
+ left:77%;
+ top:44%;
+}
+.ritual-pin:hover,
+.ritual-pin:focus-visible{
+ transform:translate(-50%,-50%) translateY(-6px);
+ z-index:10;
+}
+.ritual-pin-img{
+ width:clamp(72px,9.5vw,135px);
+ height:clamp(72px,9.5vw,135px);
+ object-fit:contain;
+ filter:drop-shadow(0 12px 22px rgba(20,20,20,.18));
+ transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.ritual-pin:hover .ritual-pin-img{
+ transform:scale(1.06);
+}
+.ritual-pin-label{
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.14em;
+ text-transform:uppercase;
+ color:var(--ink);
+ background:var(--paper);
+ padding:5px 12px;
+ border-radius:999px;
+ border:1px solid rgba(20,20,20,.12);
+}
+.ritual-blocks{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:28px;
+}
+.ritual-card{
+ background:var(--paper);
+ border:1px solid rgba(20,20,20,.1);
+ border-radius:18px;
+ padding:clamp(22px,3.2vw,40px);
+ box-shadow:0 10px 30px rgba(20,20,20,.05);
+}
+.ritual-card-head{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:baseline;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:16px;
+ padding-bottom:12px;
+ border-bottom:1px solid rgba(20,20,20,.1);
+}
+.ritual-card-title{
+ font-family:var(--font-display);
+ font-size:clamp(22px,2.4vw,30px);
+ font-weight:800;
+ color:var(--ink);
+}
+.ritual-card-tags{
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+ color:var(--muted);
+}
+.ritual-card p{
+ font-size:clamp(15px,1.25vw,17px);
+ line-height:1.72;
+ color:var(--ink);
+ margin-bottom:12px;
+}
+.ritual-callout{
+ margin-top:14px;
+ padding:14px 18px;
+ border-radius:12px;
+ background:var(--paper);
+ border-left:3px solid var(--ink);
+ font-size:14px;
+ line-height:1.62;
+ color:var(--ink);
+}
+.ritual-callout strong{
+ display:block;
+ font-size:11px;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+ color:var(--muted);
+ margin-bottom:4px;
+}
+.ritual-note{
+ margin-top:12px;
+ font-size:14px;
+ line-height:1.65;
+ color:var(--muted);
+}
+.ritual-conclusion{
+ margin-top:44px;
+ padding:clamp(26px,3.6vw,44px);
+ border-radius:20px;
+ background:var(--paper-warm);
+ border:1px solid rgba(20,20,20,.12);
+}
+.ritual-conclusion h3{
+ font-family:var(--font-display);
+ font-size:clamp(22px,2.4vw,30px);
+ font-weight:800;
+ margin-bottom:14px;
+ color:var(--ink);
+}
+.ritual-conclusion p{
+ font-size:clamp(15px,1.28vw,17.5px);
+ line-height:1.72;
+ color:var(--ink);
+ margin-bottom:10px;
+}
+@media (max-width:768px){
+ .ritual-header{
+  top:24px;
+  left:20px;
+ }
+ .ritual-pin--dergah{ left:26%; top:36%; }
+ .ritual-pin--ev{ left:52%; top:64%; }
+ .ritual-pin--kamusal{ left:76%; top:46%; }
+ .ritual-pin-img{
+  width:clamp(58px,16vw,92px);
+  height:clamp(58px,16vw,92px);
+ }
+}
+
+.ritual-hover-card{
+ position:absolute;
+ bottom:calc(100% + 14px);
+ left:50%;
+ transform:translateX(-50%) translateY(8px);
+ width:min(310px, 76vw);
+ background:var(--paper);
+ color:var(--ink);
+ border:1px solid rgba(20,20,20,.14);
+ border-radius:14px;
+ padding:14px 16px;
+ box-shadow:0 16px 36px rgba(20,20,20,.16);
+ text-align:left;
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transition:opacity .26s ease, transform .26s cubic-bezier(.22,1,.36,1), visibility .26s ease;
+ z-index:20;
+}
+.ritual-hover-card strong{
+ display:block;
+ font-family:var(--font-display);
+ font-size:14px;
+ font-weight:800;
+ margin-bottom:6px;
+ color:var(--ink);
+}
+.ritual-hover-card p{
+ font-size:13px;
+ line-height:1.5;
+ margin:0;
+ color:var(--ink);
+}
+
+.ritual-pin:hover .ritual-hover-card,
+.ritual-pin:focus-within .ritual-hover-card{
+ opacity:1;
+ visibility:visible;
+ transform:translateX(-50%);
+}
+.ritual-pin--dergah .ritual-hover-card{
+ bottom:auto;
+ top:calc(100% + 14px);
+ transform:translateX(-50%) translateY(-8px);
+}
+.ritual-pin--dergah:hover .ritual-hover-card,
+.ritual-pin--dergah:focus-within .ritual-hover-card{
+ transform:translateX(-50%) translateY(0);
+}
+.ritual-section .ritual-header{
+ text-align:center;
+ margin:0 auto 28px;
+}
+.ritual-section .ritual-map-stage{
+ margin-bottom:0;
+ overflow:visible;
+}
+.ritual-section .ritual-map-img{
+ border-radius:20px;
+}
+
+/* Centered chronological timeline & interactive bottom fruits (Page 8) */
+.kk-section .kk-hscroll{
+  justify-content:center;
+  align-items:center;
+  margin:0 auto;
+  width:100%;
+}
+.kk-bottom-fruits{
+  pointer-events:none;
+  z-index:2;
+  height:160px;
+}
+.kk-bottom-fruits img.kk-fruit-interactive{
+  pointer-events:auto;
+  cursor:grab;
+  opacity:0.28;
+  transition:transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease, filter 0.3s ease;
+  will-change:transform;
+}
+.kk-bottom-fruits img.kk-fruit-interactive:hover{
+  opacity:0.65;
+  filter:saturate(1.05) drop-shadow(0 8px 14px rgba(0,0,0,0.12));
+  transform:translateY(-14px) scale(1.16) rotate(6deg);
+}
+.kk-bottom-fruits img.kk-fruit-interactive:active{
+  cursor:grabbing;
+  transform:translateY(-6px) scale(1.08) rotate(-4deg);
+}
+.kk-bottom-fruits img.kk-fruit-interactive.kk-pop{
+  animation:kkFruitPop 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+@keyframes kkFruitPop{
+  0%{transform:translateY(0) scale(1);}
+  40%{transform:translateY(-22px) scale(1.22) rotate(10deg);}
+  70%{transform:translateY(-6px) scale(0.98) rotate(-5deg);}
+  100%{transform:translateY(0) scale(1);}
+}
+
+
+/* ==================== 8. SAYFA GÜNCELLEMELERİ (ÇİZELGE & HAREKETLİ MEYVELER) ==================== */
+#kazandanKaseyeSection{
+  /* Sayfayı yatay veya dikey olarak asla büyütme */
+  width:100%;
+  max-width:100%;
+  overflow:hidden !important;
+}
+#kazandanKaseyeSection .kk-hscroll{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  padding:82px clamp(16px,3vw,40px) 238px !important;
+  min-height:440px !important;
+  margin:0 auto !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+}
+/* Kronolojik çizelgeyi biraz büyüt */
+#kazandanKaseyeSection .kk-panel{
+  flex:1 1 0 !important;
+  max-width:218px !important;
+  min-width:136px !important;
+}
+#kazandanKaseyeSection .kk-panel::before{
+  top:62px !important;
+  height:2.5px !important;
+}
+#kazandanKaseyeSection .kk-node{
+  width:124px !important;
+  height:124px !important;
+  padding:14px !important;
+}
+/* Çizelgedeki beyaz kutucukları tamamen kaldır (etiket + metin kartı) */
+#kazandanKaseyeSection .kk-node-label{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  color:#47413c !important;
+  padding:2px 6px !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+}
+#kazandanKaseyeSection .kk-panel.is-open .kk-node-label,
+#kazandanKaseyeSection .kk-panel:hover .kk-node-label{
+  background:transparent !important;
+  border:none !important;
+  color:#8b4a26 !important;
+}
+#kazandanKaseyeSection .kk-card{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding:10px 6px 0 !important;
+  width:clamp(260px, 26vw, 340px) !important;
+  overflow:visible !important;
+  text-shadow:0 1px 0 rgba(244,232,210,0.85);
+}
+#kazandanKaseyeSection .kk-card h3{
+  font-size:clamp(16px, 1.45vw, 19px) !important;
+  line-height:1.25 !important;
+  margin:0 0 6px !important;
+  color:#141414 !important;
+}
+#kazandanKaseyeSection .kk-card p{
+  font-size:13.5px !important;
+  line-height:1.48 !important;
+  color:#2e2925 !important;
+  margin:0 !important;
+  overflow:visible !important;
+  white-space:normal !important;
+}
+
+/* 8. Sayfa alt hareketli meyveler (14 adet) */
+#kazandanKaseyeSection .kk-bottom-fruits{
+  height:165px !important;
+  overflow:hidden !important;
+  pointer-events:none;
+}
+#kazandanKaseyeSection .kk-bottom-fruits img.kk-fruit-interactive{
+  position:absolute;
+  opacity:0.30;
+  pointer-events:auto;
+  will-change:transform;
+}
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f1  { left:2%;  width:72px; bottom:14px; animation:kkFloatA 7.2s ease-in-out infinite; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f2  { left:9%;  width:54px; bottom:44px; animation:kkFloatB 6.4s ease-in-out infinite -1.2s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f3  { left:16%; width:60px; bottom:10px; animation:kkFloatC 8.0s ease-in-out infinite -2.5s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f4  { left:23%; width:64px; bottom:38px; animation:kkFloatA 6.8s ease-in-out infinite -0.7s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f5  { left:31%; width:50px; bottom:18px; animation:kkFloatB 7.5s ease-in-out infinite -3.1s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f6  { left:39%; width:62px; bottom:34px; animation:kkFloatC 6.9s ease-in-out infinite -1.8s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f7  { left:46%; width:58px; bottom:12px; animation:kkFloatA 8.3s ease-in-out infinite -2.0s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f8  { left:53%; width:56px; bottom:40px; animation:kkFloatB 7.0s ease-in-out infinite -0.4s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f9  { left:60%; width:64px; bottom:14px; animation:kkFloatC 7.8s ease-in-out infinite -3.6s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f10 { left:67%; width:52px; bottom:36px; animation:kkFloatA 6.6s ease-in-out infinite -1.5s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f11 { left:74%; width:48px; bottom:16px; animation:kkFloatB 8.1s ease-in-out infinite -2.8s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f12 { left:81%; width:60px; bottom:38px; animation:kkFloatC 7.4s ease-in-out infinite -0.9s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f13 { left:88%; width:56px; bottom:18px; animation:kkFloatA 6.5s ease-in-out infinite -2.2s; }
+#kazandanKaseyeSection .kk-bottom-fruits .kk-f14 { right:1%; width:68px; bottom:12px; animation:kkFloatB 7.9s ease-in-out infinite -1.1s; }
+
+@keyframes kkFloatA{
+  0%, 100%{ transform:translate(0, 0) rotate(-10deg); }
+  50%{ transform:translate(8px, -18px) rotate(8deg); }
+}
+@keyframes kkFloatB{
+  0%, 100%{ transform:translate(0, 0) rotate(12deg); }
+  50%{ transform:translate(-10px, -14px) rotate(-8deg); }
+}
+@keyframes kkFloatC{
+  0%, 100%{ transform:translate(0, 0) rotate(-6deg); }
+  33%{ transform:translate(6px, -16px) rotate(6deg); }
+  66%{ transform:translate(-6px, -8px) rotate(-12deg); }
+}
+
+
+/* === 8. SAYFA: KAYDIRDIKÇA SIRA SIRA AÇILAN KRONOLOJİK ÇİZELGE === */
+.kk-scroll-spacer {
+  position: relative;
+  height: 460vh;
+  background: #f4e8d2;
+}
+.kk-scroll-spacer > .kk-section {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.kk-scroll-progress {
+  width: min(1100px, 86vw);
+  height: 4px;
+  margin: 0 auto 14px;
+  background: rgba(20, 20, 20, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.kk-scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8b4a26, #c87a3b);
+  border-radius: 999px;
+  transition: width 0.25s ease-out;
+}
+.kk-hscroll .kk-panel {
+  opacity: 0;
+  transform: translateY(28px) scale(0.95);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.kk-hscroll .kk-panel.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+/* Metin kartlari kaydirma sirasinda gizli kalir */
+.kk-hscroll .kk-panel .kk-card {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(10px) !important;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
+}
+/* Sadece tum gorseller geldikten sonra (.is-all-revealed) hover veya tiklama ile acilir */
+.kk-hscroll.is-all-revealed .kk-panel.is-revealed:hover .kk-card,
+.kk-hscroll.is-all-revealed .kk-panel.is-revealed.is-open .kk-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+.kk-hscroll.is-all-revealed .kk-panel.is-revealed .kk-node {
+  cursor: pointer;
+}
+.kk-hscroll .kk-panel.is-current .kk-node {
+  box-shadow: 0 0 0 4px rgba(139, 74, 38, 0.35), 0 12px 28px rgba(20, 20, 20, 0.18);
+  transform: scale(1.06);
+}
+.kk-hscroll .kk-panel .kk-node {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.kk-hscroll .kk-panel.is-revealed:hover .kk-node {
+  transform: scale(1.08);
+}
+.kk-scroll-hint {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(20, 20, 20, 0.55);
+  margin-top: 8px;
+}
+
+
+/* ==================== 8. SAYFA METİN HİZALAMA & MESAFE DÜZELTMESİ ==================== */
+#kazandanKaseyeSection .kk-hscroll{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  gap:clamp(16px, 2vw, 32px) !important;
+  padding:82px clamp(20px, 3vw, 48px) 250px !important;
+}
+#kazandanKaseyeSection .kk-panel{
+  flex:1 1 0 !important;
+  max-width:240px !important;
+  min-width:155px !important;
+}
+#kazandanKaseyeSection .kk-panel:first-child::before{
+  left:50% !important;
+}
+#kazandanKaseyeSection .kk-panel:last-child::before{
+  right:50% !important;
+}
+/* Görsellerin tam altında ortalanmış metinler (sağa sola kaymayı düzeltir) */
+#kazandanKaseyeSection .kk-card,
+#kazandanKaseyeSection .kk-panel:first-child .kk-card,
+#kazandanKaseyeSection .kk-panel:last-child .kk-card{
+  left:50% !important;
+  right:auto !important;
+  width:min(100%, 240px) !important;
+  min-width:190px !important;
+  max-width:240px !important;
+  text-align:center !important;
+  padding:12px 6px 0 !important;
+  box-sizing:border-box !important;
+  transform:translate(-50%, 10px) !important;
+}
+#kazandanKaseyeSection .kk-card--intro{
+  text-align:center !important;
+}
+#kazandanKaseyeSection .kk-hscroll.is-all-revealed .kk-panel.is-revealed:hover .kk-card,
+#kazandanKaseyeSection .kk-hscroll.is-all-revealed .kk-panel.is-revealed.is-open .kk-card,
+#kazandanKaseyeSection .kk-panel.is-revealed:hover .kk-card,
+#kazandanKaseyeSection .kk-panel.is-open .kk-card{
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  transform:translate(-50%, 0) !important;
+}
+#kazandanKaseyeSection .kk-panel:first-child:hover .kk-card,
+#kazandanKaseyeSection .kk-panel:first-child.is-open .kk-card,
+#kazandanKaseyeSection .kk-panel:last-child:hover .kk-card,
+#kazandanKaseyeSection .kk-panel:last-child.is-open .kk-card{
+  transform:translate(-50%, 0) !important;
+}
+
+/* ==================== 9. SAYFA: SCROLL İLE SIRALI GÖRÜNÜM ==================== */
+.ritual-scroll-spacer{
+  position:relative;
+  width:100%;
+  height:320vh;
+  background:var(--paper);
+}
+.ritual-scroll-spacer .ritual-section{
+  position:sticky;
+  top:0;
+  height:100vh;
+  min-height:100vh;
+  max-height:100vh;
+  overflow:hidden;
+}
+.ritual-pin{
+  opacity:0;
+  transform:translate(-50%,-50%) translateY(34px) scale(0.84);
+  pointer-events:none;
+  transition:opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.65s cubic-bezier(.22,1,.36,1);
+}
+.ritual-pin.is-revealed{
+  opacity:1;
+  transform:translate(-50%,-50%) translateY(0) scale(1);
+  pointer-events:auto;
+}
+.ritual-pin.is-revealed:hover,
+.ritual-pin.is-revealed:focus-visible{
+  transform:translate(-50%,-50%) translateY(-6px) scale(1.04);
+  z-index:10;
+}
+.ritual-scroll-hint{
+  position:absolute;
+  bottom:clamp(18px,3vh,32px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:6;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,250,240,.88);
+  border:1px solid rgba(20,20,20,.14);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  box-shadow:0 8px 24px rgba(20,20,20,.08);
+  pointer-events:none;
+  transition:opacity 0.35s ease;
+}
+.ritual-scroll-dots{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+}
+.ritual-scroll-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(20,20,20,.22);
+  transition:background 0.3s ease, transform 0.3s ease;
+}
+.ritual-scroll-dot.is-active{
+  background:var(--ink);
+  transform:scale(1.25);
+}
+
+/* === 10. SAYFA: 06 · BİR KÂSEDE BULUŞAN ANLAMLAR (SON BÖLÜM) === */
+.final-track {
+  position: relative;
+  height: 460vh;
+  background: radial-gradient(circle at 50% 42%, #fdf3e7 0%, #f5e2cb 58%, #ebd0b1 100%);
+}
+.final-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.final-kicker {
+  position: absolute;
+  top: clamp(20px, 4vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.final-kicker .fk-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(114, 48, 28, 0.12);
+  color: #6b2d18;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.final-kicker h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 42px);
+  color: #3d1c11;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.final-stage {
+  position: relative;
+  width: min(92vw, 900px);
+  aspect-ratio: 2368 / 1130;
+  margin-top: clamp(30px, 6vh, 70px);
+  will-change: transform, opacity;
+  transition: opacity 0.15s linear;
+}
+.final-pot-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 3;
+  filter: drop-shadow(0 28px 46px rgba(61, 28, 17, 0.24));
+  pointer-events: none;
+}
+.final-pot-rim-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 7;
+  /* Alt gövdeyi gösterip ağız içini açık bırakır: kaşık ve metin kazanın içinden çıkar gibi görünür */
+  clip-path: polygon(0% 34%, 100% 34%, 100% 100%, 0% 100%);
+  pointer-events: none;
+}
+.final-lid-img {
+  position: absolute;
+  left: 10.8%;
+  top: -12%;
+  width: 78.4%;
+  height: auto;
+  z-index: 9;
+  transform-origin: 50% 65%;
+  filter: drop-shadow(0 18px 28px rgba(61, 28, 17, 0.22));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.final-spoon-img {
+  position: absolute;
+  left: 34%;
+  top: -54%;
+  width: 30%;
+  height: auto;
+  z-index: 5;
+  transform-origin: 78% 88%;
+  filter: drop-shadow(0 12px 20px rgba(61, 28, 17, 0.18));
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.final-steam {
+  position: absolute;
+  left: 50%;
+  top: -22%;
+  width: 36%;
+  max-width: 240px;
+  transform: translateX(-50%);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  transition: opacity 0.35s ease;
+}
+.final-text-rise {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 780px);
+  max-height: 88vh;
+  overflow-y: auto;
+  transform: translate(-50%, calc(-50% + 70px)) scale(0.92);
+  opacity: 0;
+  z-index: 15;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: clamp(22px, 3vw, 38px) clamp(24px, 3.2vw, 44px);
+  box-shadow: none;
+  text-align: center;
+  color: #3d1c11;
+  backdrop-filter: none;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.final-text-rise p {
+  margin: 0 0 12px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.62;
+  color: #4f2b1d;
+}
+.final-text-rise .ft-result {
+  font-weight: 600;
+  color: #3a1a0f;
+}
+.final-text-rise .ft-finding {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(168, 86, 44, 0.10);
+  color: #6b2d18;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.final-text-rise .ft-poetic {
+  margin: 14px 0 0;
+  font-size: clamp(16px, 1.55vw, 21px);
+  font-weight: 700;
+  font-style: italic;
+  color: #7c2f18;
+}
+.final-objects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.final-obj-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #3d1c11;
+  font: inherit;
+  box-shadow: none;
+  transition: transform 0.25s ease;
+  animation: finalObjPulse 3.2s ease-in-out infinite;
+}
+@keyframes finalObjPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.final-obj-btn:hover {
+  animation-play-state: paused;
+  transform: scale(1.14);
+}
+.final-obj-btn:active {
+  animation-play-state: paused;
+  transform: scale(0.94);
+}
+.final-obj-btn img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.final-obj-btn strong {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.final-obj-btn span {
+  font-size: 10.5px;
+  color: #734836;
+  line-height: 1.25;
+}
+.final-scroll-hint {
+  position: absolute;
+  bottom: clamp(16px, 3vh, 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(61, 28, 17, 0.82);
+  color: #fdf5eb;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+@media (max-width: 720px) {
+  .final-stage {
+    width: 94vw;
+    margin-top: 26vh;
+  }
+  .final-text-rise {
+    bottom: 72%;
+    padding: 16px 16px;
+    border-radius: 16px;
+  }
+  .final-objects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="global-cursor-glow" id="globalCursorGlow" aria-hidden="true"></div>
+
+<!-- Sayfalar arasında yumuşak, perde gibi geçiş -->
+<div class="scene-wipe" id="sceneWipe" aria-hidden="true"></div>
+
+<!-- Sağ kenar sayfa geçiş noktaları -->
+<nav class="page-dots" aria-label="Bölüm geçişleri">
+  <button class="page-dot active" data-target="#heroTrack" title="01 · Açılış"></button>
+  <button class="page-dot" data-target="#chapter" title="02 · Bir Kazanda Bin Hikâye"></button>
+  <button class="page-dot" data-target="#equipe" title="03 · Aşurenin İzinde Altı Durak"></button>
+  <button class="page-dot" data-target="#memory" title="04 · Bir Yemeğin Hafızası"></button>
+  <button class="page-dot" data-target="#doorTrack" title="02 · Farklı İnançlar, Farklı Anlamlar"></button>
+  <button class="page-dot" data-target="#communityTrack" title="Kazandan Sofraya İmece"></button>
+  <button class="page-dot" data-target="#culturesTrack" title="03 · Benzer Malzemeler, Farklı Anlamlar"></button>
+  <button class="page-dot" data-target="#kazandanKaseyeSection" title="04 · Kazandan Kâseye"></button>
+  <button class="page-dot" data-target="#paylasmaninRitueliSection" title="05 · Paylaşmanın Ritüeli"></button>
+  <button class="page-dot" data-target="#sonBolumTrack" title="06 · Bir Kâsede Buluşan Anlamlar"></button>
+</nav>
+
+<!-- 1. SAYFA: GİRİŞ & FİZİK TUVALİ -->
+<div class="hero-track" id="heroTrack">
+  <section class="hero" id="hero" aria-label="Aşure malzemelerinin etkileşimli açılışı">
+    <img class="brand-title" id="brandTitle" src="assets/asure-title.png" alt="Bir Kase Aşure Farklı Anlamlar">
+    <canvas id="physicsCanvas" aria-label="Aşure malzemeleriyle etkileşimli alan"></canvas>
+    <a class="scroll-cue" href="#chapter">Aşağı kaydır ↓</a>
+  </section>
+</div>
+
+<!-- 2. SAYFA: DEVASA KAZAN -> ORTADA NORMAL BOYUTA İNİP SOLA YERLEŞEN KAZAN & KOMPAKT BEYAZ KART -->
+<div class="chapter-track" id="chapter">
+  <section class="chapter-sticky" id="chapterSticky" aria-label="Bir kazanda bin hikâye">
+    <div class="cauldron-stage" id="cauldronStage">
+      <div class="pot-wrap" id="potWrap" title="Kazanı incele">
+        <div class="pot-steam-wrap" id="potSteamWrap" aria-hidden="true">
+          <img class="steam-ribbon r1" src="assets/duman-2.png" alt="">
+          <img class="steam-ribbon r2" src="assets/duman-2.png" alt="">
+          <img class="steam-ribbon r3" src="assets/duman-2.png" alt="">
+          <img class="steam-ribbon r4" src="assets/duman-2.png" alt="">
+          <img class="steam-ribbon r5" src="assets/duman-2.png" alt="">
+          <img class="steam-ribbon r6" src="assets/duman-2.png" alt="">
+        </div>
+
+        <img class="cauldron-art" id="cauldronArt" src="assets/kazan-only.png" alt="Bakır aşure kazanı">
+      </div>
+
+      <div class="steam-card research-card" id="steamCard" aria-hidden="true">
+        <div class="steam-card-inner">
+          <p class="steam-eyebrow">ARAŞTIRMA SORUSU</p>
+          <h2>Bir kazanda farklı hikâyeler</h2>
+          <p class="research-question">Aşure, tarihsel süreç içerisinde farklı inanç ve topluluklarda nasıl farklı kültürel ve ritüel anlamlar kazanmıştır? Bu anlamlar, hazırlanma, sunulma ve paylaşılma pratikleri aracılığıyla nasıl şekillenmiş ve zaman içinde nasıl yaşatılmıştır?</p>
+          <p class="research-hint">Bu sorunun izini sürmek için aşağı kaydır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 3. SAYFA: MOR ARKA PLAN + TABU / İSKAMBİL DESTE SAHNESİ -->
+<div class="equipe-track" id="equipe">
+  <section class="equipe-sticky" id="equipeSticky" aria-label="Kültürel yolculuk bölümleri">
+    <div class="equipe-glow" id="equipeGlow" aria-hidden="true"></div>
+    <div class="equipe-floaters" id="equipeFloaters" aria-hidden="true"></div>
+
+    <div class="equipe-viewport" id="equipeViewport">
+      <div class="equipe-rail" id="equipeRail">
+        <article class="story-card is-active" data-index="0">
+          <div>
+            <div class="story-card-top">
+              <span class="story-badge">01</span>
+              <img class="story-icon" src="assets/wheat-head.png" alt="Buğday başağı">
+            </div>
+            <h3>Bir yemeğin hafızası</h3>
+            <p>Aşurenin kökenine dair tarihsel bilgiler ile Nuh’un Gemisi anlatısı gibi sözlü aktarımlar birbirinden ayrılır. Bu bölüm, yemeğin adını, Muharrem ayıyla ilişkisini ve farklı dönemlerde taşıdığı hafızayı inceler.</p>
+          </div>
+          <div class="story-tags">
+            <span class="story-tag">Tarihsel Arka Plan</span>
+            <span class="story-tag">Köken Rivayetleri</span>
+            <a class="story-tag story-open" href="#memory">Bölümü aç ↗</a>
+          </div>
+        </article>
+
+        <article class="story-card" data-index="1">
+          <div>
+            <div class="story-card-top">
+              <span class="story-badge">02</span>
+              <img class="story-icon" src="assets/pomegranate.png" alt="Nar">
+            </div>
+            <h3>Farklı inançlar, farklı anlamlar</h3>
+            <p>Muharrem ayı farklı topluluklarda aynı biçimde yaşanmaz. Kerbela’nın anılması, matem pratikleri ve aşure ya da başka yiyeceklerin paylaşılması; inanç, hafıza ve toplumsal ilişkiler içinde farklı anlamlar kazanır.</p>
+          </div>
+          <div class="story-tags">
+            <span class="story-tag">Muharrem</span>
+            <span class="story-tag">Kerbela</span>
+            <span class="story-tag">Anma ve Matem</span>
+          </div>
+        </article>
+
+        <article class="story-card" data-index="2">
+          <div>
+            <div class="story-card-top">
+              <span class="story-badge">03</span>
+              <img class="story-icon" src="assets/fig-cut.png" alt="İncir">
+            </div>
+            <h3>Aşurenin farklı kültürlerdeki karşılıkları</h3>
+            <p>Ashoura, Anuşabur, Trigo Koço, Koliva ve Şole Zerd gibi benzer tatlılar farklı coğrafyalarda özel günlerde veya anma törenlerinde hazırlanır. Bu bölümde bu geleneklerin hazırlanma ve paylaşılma biçimleri ele alınır.</p>
+          </div>
+          <div class="story-tags">
+            <span class="story-tag">Mısır &amp; İran</span>
+            <span class="story-tag">Sefarad</span>
+            <span class="story-tag">Kafkasya &amp; Balkanlar</span>
+          </div>
+        </article>
+
+        <article class="story-card" data-index="3">
+          <div>
+            <div class="story-card-top">
+              <span class="story-badge">04</span>
+              <img class="story-icon" src="assets/apricot-whole.png" alt="Kayısı">
+            </div>
+            <h3>Kazandan kâseye</h3>
+            <p>Malzemelerin seçimi, hazırlanma sırası, pişirme biçimi ve kullanılan kaplar yemeğin kültürel yönünü oluşturur. Dergâh kazanlarından ev mutfaklarına uzanan pratikler, aşurenin nasıl hazırlandığını ve sunulduğunu anlatır.</p>
+          </div>
+          <div class="story-tags">
+            <span class="story-tag">Hazırlık</span>
+            <span class="story-tag">Pişirme Ritmi</span>
+            <span class="story-tag">Sunum</span>
+          </div>
+        </article>
+
+        <article class="story-card" data-index="4">
+          <div>
+            <div class="story-card-top">
+              <span class="story-badge">05</span>
+              <img class="story-icon" src="assets/walnut-kernel.png" alt="Ceviz">
+            </div>
+            <h3>Paylaşmanın ritüeli</h3>
+            <p>Aşure; evlerde, dergâhlarda ve kamusal alanlarda farklı ölçeklerde hazırlanıp dağıtılır. Paylaşma biçimleri topluluklara ve yerel geleneklere göre değişir; tek bir sayı ya da uygulama bütün gruplar için geçerli değildir.</p>
+          </div>
+          <div class="story-tags">
+            <span class="story-tag">Komşuluk</span>
+            <span class="story-tag">Ortak Sofra</span>
+          </div>
+        </article>
+
+        <article class="story-card" data-index="5" role="button" tabindex="0" title="06. bölüme git" style="cursor:pointer;" onclick="document.getElementById('sonBolumTrack').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('sonBolumTrack').scrollIntoView({behavior:'smooth'})}">
+          <div>
+            <div class="story-card-top">
+              <span class="story-badge">06</span>
+              <img class="story-icon" src="assets/star-anise.png" alt="Yıldız anason">
+            </div>
+            <h3>Bir kâsede buluşan anlamlar</h3>
+            <p>Bu son durakta önceki bölümlerde ele alınan anlamlar yan yana getirilir. Benzerlikler kadar ayrımlar da görünür kılınır; geleneğin hangi yönlerinin sürdüğü, hangilerinin zamanla değiştiği değerlendirilir.</p>
+          </div>
+          <div class="story-tags">
+            <span class="story-tag">Karşılaştırma</span>
+            <span class="story-tag">Ortak Hafıza</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 4. SAYFA: 01 · BİR YEMEĞİN HAFIZASI -->
+<div class="memory-track" id="memory">
+  <section class="memory-sticky" id="memorySticky" aria-label="Bir yemeğin hafızası">
+    <div class="memory-glow" id="memoryGlow" aria-hidden="true"></div>
+    <canvas id="memoryWaves" aria-hidden="true"></canvas>
+    <div class="memory-copy" id="memoryCopy">
+      <h2>Bir yemeğin hafızası</h2>
+      <p class="memory-lead">Aşure, yalnızca belirli malzemelerle hazırlanan bir tatlı değil; adı, zamanı ve çevresinde anlatılan hikâyelerle kuşaktan kuşağa aktarılan bir gelenektir.</p>
+      <p>Aşure sözcüğü, Muharrem ayının onuncu gününü ifade eden “Âşûrâ” adıyla ilişkilidir. Bu günün İslam tarihindeki yeri ve anlamı farklı kaynaklarda farklı olaylarla açıklanır. Bu nedenle aşurenin kökenini tek bir anlatıya indirgemek yerine, tarihsel bilgilerle zaman içinde oluşmuş rivayetleri birbirinden ayırmak gerekir.</p>
+      <p>Yaygın anlatılardan biri, Nuh’un Gemisi’nin karaya oturmasının ardından elde kalan malzemelerin bir araya getirilerek bir yemek yapılmasıdır. Bu anlatı, aşurenin kesin tarihsel başlangıcını kanıtlamaz; yemeğin etrafında oluşan sözlü kültürün ve bereket fikrinin bir parçası olarak aktarılır.</p>
+    </div>
+
+    <div class="memory-wave-items" id="memoryWaveItems" aria-label="Bölüm başlıkları">
+      <article class="memory-wave-item" data-layer="0">
+        <div class="memory-wave-item-head">
+          <span class="memory-wave-num">01</span>
+          <h3 class="memory-wave-title">Adı ve zamanı</h3>
+        </div>
+        <p class="memory-wave-desc">Âşûrâ, Muharrem ayının onuncu günüdür. Aşure yemeği de bu gün ve ay çevresinde gelişen farklı inançsal ve toplumsal pratiklerle ilişkilendirilir.</p>
+      </article>
+      <article class="memory-wave-item" data-layer="1">
+        <div class="memory-wave-item-head">
+          <span class="memory-wave-num">02</span>
+          <h3 class="memory-wave-title">Köken anlatısı</h3>
+        </div>
+        <p class="memory-wave-desc">Nuh’un Gemisi anlatısı, aşurenin kökenine dair yaygın rivayetlerden biridir. Bu anlatı tarihsel olarak kanıtlanmış bir başlangıç noktası değil; yemeğin etrafında şekillenen sözlü kültürün bir parçasıdır.</p>
+      </article>
+      <article class="memory-wave-item" data-layer="2">
+        <div class="memory-wave-item-head">
+          <span class="memory-wave-num">03</span>
+          <h3 class="memory-wave-title">Tarihsel hafıza</h3>
+        </div>
+        <p class="memory-wave-desc">Aşure, tarih boyunca farklı topluluklarda farklı anlamlar taşımıştır. Bazı bağlamlarda bereket ve paylaşım ile, bazı bağlamlarda ise Muharrem ve Kerbela hafızasıyla ilişkilendirilmiştir. Bu farklılıklar sonraki bölümlerde ayrıntılı olarak ele alınacaktır.</p>
+      </article>
+    </div>
+
+    <img class="memory-ship" id="memoryShip" src="assets/nuhun-gemisi.png" alt="Nuh'un Gemisi">
+  </section>
+</div>
+
+
+<!-- 5. SAYFA: KAPI EŞİĞİ -->
+<div class="door-track" id="doorTrack">
+ <section class="door-sticky" id="doorSticky" aria-label="Aşure kâsesiyle kapıdan içeri geçiş">
+
+  <div class="door-world">
+   <img class="door-portal" id="doorPortal" src="assets/door-open.png" alt="Kapının ardındaki iç mekân">
+   <div class="door-interior-glow" id="doorInteriorGlow" aria-hidden="true"></div>
+   <img class="door-closed" id="doorClosed" src="assets/door-closed-clean.png" alt="Kapalı ahşap kapı">
+   <svg class="door-knocker" id="doorKnocker" viewBox="0 0 100 145" aria-hidden="true">
+    <circle cx="50" cy="31" r="13" fill="#8f7a5f" stroke="#b8a48a" stroke-width="5"/><circle cx="50" cy="31" r="5" fill="#6b5842"/>
+    <g class="knocker-swing" id="knockerSwing"><ellipse cx="50" cy="55" rx="31" ry="31" fill="none" stroke="#9c876c" stroke-width="8"/><ellipse cx="50" cy="55" rx="26" ry="26" fill="none" stroke="#d4c3aa" stroke-width="2.5" opacity=".9"/></g>
+   </svg>
+   <img class="door-hand" id="doorHand" src="assets/hand-asure.png" alt="Aşure kâsesi taşıyan bir el">
+   <div class="door-content" id="doorContent" aria-live="polite">
+    <div class="door-page-heading" aria-hidden="false">
+     <h2 class="door-page-title">Farklı İnançlar, Farklı Anlamlar</h2>
+    </div>
+    <article id="doorText1"><h2>1. Anlamların Oluşumu: Bereket, Kurtuluş ve Matem</h2><p>Muharrem ve Âşûrâ; Sünni anlatılarda Nuh’un Gemisi ve Hz. Musa’nın kurtuluşuyla, Alevi-Bektaşi ve Caferi geleneklerinde ise Kerbela ile ilişkilendirilir. Ortak zaman ve malzemelerin anlamı, toplulukların tarihsel hafızası ve inanç yorumlarıyla şekillenir; tek bir köken mitine indirgenemez. Şükür ve bolluk vurgusu ile Kerbela’nın yas ve hatırlama boyutu bir arada yaşayabilir; farklı Sünni çevrelerde de Kerbela’nın anılması ve dağıtımın toplumsal anlamlarının çeşitlenmesi bunu gösterir.</p></article>
+    <article id="doorText2"><h2>2. Mekân ve Toplumsal Ortam</h2><p>Osmanlı saray ikramları ile Bektaşi-Mevlevi dergâhlarındaki kazan ve dua eşliğindeki ritüeller, ortak sofrayı kurumsal ve manevi bir alana taşır. Evde pişen aşurenin komşu ve akrabalarla paylaşılması mahalle ve hane bağlarını canlı tutarken; belediyeler, dernekler ve ibadethanelerin toplu dağıtımları paylaşımı kentsel ve kamusal bir birliktelik pratiğine dönüştürür.</p></article>
+    <article id="doorText3"><h2>3. Hazırlanma, Sunulma ve Paylaşılma</h2><p>Çok sayıda malzemenin bir arada pişirilmesi ve imece süreci, farklı unsurların tek potada buluşma ve emek biçimini gösterir. Üst süslemeler, kâse seçimi ve sade ya da bezeli sunumlar anlamı görsel olarak ifade ederken; kiminle, ne zaman ve hangi kapla paylaşıldığı ev içi ikram ile kamusal dağıtım arasında farklı toplumsal bağlar kurar.</p></article>
+    <article id="doorText4"><h2>4. Zaman İçinde Yaşatılma</h2><p>Tarifler ve anlatılar aile ve çevre hafızasıyla kuşaktan kuşağa aktarılır. Kentleşme, değişen yaşam temposu ve kurumsal ya da dijital pratikler biçimleri dönüştürse de paylaşma ve anma çekirdeği sürer.</p></article>
+   </div>
+  </div>
+  <div class="door-scroll-hint" id="doorScrollHint">Kaydırarak kapıyı çal</div>
+ </section>
+</div>
+
+<!-- 6. SAYFA: TAM EKRAN ETKİLEŞİMLİ SAHNE (SCROLL KATMANLARI) -->
+<div class="community-track" id="communityTrack">
+  <section class="community-sticky" id="communitySticky" aria-label="İmeceyle aşure hazırlama sahnesi">
+    <div class="community-full-stage" id="communitySceneCard">
+      <img class="community-layer layer-bg" id="commLayerBg" src="assets/topluluk-arkaplan.png" alt="" aria-hidden="true">
+      <img class="community-layer layer-kazan" id="commLayerKazan" src="assets/topluluk-kazan.png" alt="Aşure dolu bakır kazan">
+      <img class="community-layer layer-kase layer-kase-1" id="commLayerKase1" src="assets/kase1_2.png" alt="1. kase">
+      <img class="community-layer layer-kase layer-kase-2" id="commLayerKase2" src="assets/kase2_2.png" alt="2. kase">
+      <img class="community-layer layer-kase layer-kase-3" id="commLayerKase3" src="assets/kase3_2.png" alt="3. kase">
+      <img class="community-layer layer-kase layer-kase-4" id="commLayerKase4" src="assets/kase4_2.png" alt="4. kase">
+      <img class="community-layer layer-kase layer-kase-5" id="commLayerKase5" src="assets/kase5_2.png" alt="5. kase">
+      <img class="community-layer layer-kadin-sol" id="commLayerKadinSol" src="assets/topluluk-kadin-sol.png" alt="Tahta kaşıkla aşureyi karıştıran kadın">
+      <img class="community-layer layer-kadin-orta" id="commLayerKadinOrta" src="assets/topluluk-kadin-orta.png" alt="Nohut ekleyen kadın">
+      <img class="community-layer layer-kadin-sag" id="commLayerKadinSag" src="assets/topluluk-kadin-sag.png" alt="Nar ve çam fıstığı ekleyen iki kadın">
+      <div class="community-scroll-hint" id="communityScrollHint">Kaydırarak sahneyi tamamla ↓</div>
+    </div>
+  </section>
+</div>
+
+<!-- 7. SAYFA: DÜNYADA BENZER YEMEK GELENEKLERİ -->
+<section class="cultures-track" id="culturesTrack" aria-label="Dünyada benzer yemek gelenekleri">
+  <div class="cultures-inner">
+
+
+    <div class="bowls-section cultures-reveal" data-side="center">
+      <h3 class="bowls-heading">Sekiz Kâse, Farklı Gelenekler </h3>
+
+      <div class="bowls-grid" id="bowlsGrid" role="tablist" aria-label="Dünyadaki geleneksel yiyecekler">
+        <button type="button" class="bowl-btn is-selected" data-bowl="asure" role="tab" aria-selected="true">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-1.png" alt="Aşure">
+          </div>
+          <span class="bowl-name">Aşure</span>
+          <span class="bowl-origin">Türkiye · Paylaşma ve bereket</span>
+        </button>
+        <button type="button" class="bowl-btn" data-bowl="anusabur" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-2.png" alt="Anuşabur">
+          </div>
+          <span class="bowl-name">Anuşabur</span>
+          <span class="bowl-origin">Ermeni geleneği · Noel ve yılbaşı</span>
+        </button>
+        <button type="button" class="bowl-btn" data-bowl="egypt" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-3.png" alt="Ashoura">
+          </div>
+          <span class="bowl-name">Ashoura</span>
+          <span class="bowl-origin">Mısır · Muharrem ayı</span>
+        </button>
+
+        <button type="button" class="bowl-btn" data-bowl="sephardic" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-4.png" alt="Ashure / Trigo Koço">
+          </div>
+          <span class="bowl-name">Ashure / Trigo Koço</span>
+          <span class="bowl-origin">Sefarad Yahudileri · Tu Bişvat</span>
+        </button>
+        <button type="button" class="bowl-btn" data-bowl="greek" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-5.png" alt="Koliva">
+          </div>
+          <span class="bowl-name">Koliva</span>
+          <span class="bowl-origin">Yunan Ortodoksları · Anma ve diriliş</span>
+        </button>
+        <button type="button" class="bowl-btn" data-bowl="georgia" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-6.png" alt="Korkoti / Tsandili">
+          </div>
+          <span class="bowl-name">Korkoti / Tsandili</span>
+          <span class="bowl-origin">Gürcistan · Anma geleneği</span>
+        </button>
+
+        <button type="button" class="bowl-btn" data-bowl="iran" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-7.png" alt="Şole Zerd">
+          </div>
+          <span class="bowl-name">Şole Zerd</span>
+          <span class="bowl-origin">İran · Adak ve Muharrem</span>
+        </button>
+        <button type="button" class="bowl-btn" data-bowl="balkans" role="tab" aria-selected="false">
+          <div class="bowl-visual">
+            <img class="bowl-icon main" src="assets/bowl-8.png" alt="Koljivo / Koliva">
+          </div>
+          <span class="bowl-name">Koljivo / Koliva</span>
+          <span class="bowl-origin">Balkanlar · Ölüleri anma</span>
+        </button>
+      </div>
+
+      <div class="bowls-pagination" aria-label="Gelenek sayfaları">
+        <button type="button" class="bowl-page-btn" id="bowlsPrev" disabled>Önceki</button>
+        <span class="bowls-page-status" id="bowlsPageStatus" aria-live="polite">1 / 3</span>
+        <button type="button" class="bowl-page-btn" id="bowlsNext">Sonraki</button>
+      </div>
+
+      <div class="bowl-detail" id="bowlDetail" role="tabpanel" aria-live="polite">
+        <div class="bowl-detail-item">
+          <span class="bowl-detail-label">İçerikler</span>
+          <p id="bowlDetailIngredients">Buğday, nohut, fasulye, kuru meyveler, kuruyemişler ve nar. Tarifler yöreye ve topluluğa göre değişebilir.</p>
+        </div>
+        <div class="bowl-detail-item">
+          <span class="bowl-detail-label">Özel Gün / Zaman</span>
+          <p id="bowlDetailTime">Muharrem ayı; evlerde, dergâhlarda ve kamusal alanlarda farklı ölçeklerde paylaşım.</p>
+        </div>
+        <div class="bowl-detail-item">
+          <span class="bowl-detail-label">Kültürel Anlam</span>
+          <p id="bowlDetailMeaning">Topluluklara göre bereket, şükür, Kerbela hafızası, paylaşım ve birliktelik.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 04 — KAZANDAN KÂSEYE (YATAY KRONOLOJİ SAYFASI) -->
+<div class="kk-scroll-spacer" id="kkScrollSpacer">
+<section class="kk-section" id="kazandanKaseyeSection" aria-label="04 — Kazandan Kâseye yatay kronoloji">
+  <div class="kk-inner">
+    <nav class="kk-nav" aria-label="Kazandan kâseye adımları">
+      <button type="button" class="is-active" data-kk-target="kk-intro"><b>★</b> Açılış</button>
+      <button type="button" data-kk-target="kk-adim-01"><b>01</b> Kazan</button>
+      <button type="button" data-kk-target="kk-adim-02"><b>02</b> Aşurelik</button>
+      <button type="button" data-kk-target="kk-adim-03"><b>03</b> Saray</button>
+      <button type="button" data-kk-target="kk-adim-04"><b>04</b> Kâse</button>
+    </nav>
+    <div class="kk-scroll-progress" aria-hidden="true"><div class="kk-scroll-progress-bar" id="kkProgressBar"></div></div>
+
+    <div class="kk-hscroll" id="kkHScroll">
+      <!-- Açılış -->
+      <article class="kk-panel" id="kk-intro">
+        <div class="kk-node-wrap">
+          <button type="button" class="kk-node" aria-expanded="false" aria-controls="kk-card-intro" aria-label="Açılış">
+            <img src="assets/bowl-1.png" alt="Aşure kâsesi">
+          </button>
+          <span class="kk-node-label">Açılış</span>
+        </div>
+        <div class="kk-card kk-card--intro" id="kk-card-intro">
+          <h3>Bir yemeğin anlamı nesnelerinde nasıl görünür?</h3>
+          <p>
+            Aşurenin kültürel kimliği yalnızca tarifinde değil; pişirildiği kazanlarda, taşındığı aşureliklerde ve paylaşıldığı kâselerde de görünür.
+          </p>
+        </div>
+      </article>
+
+      <!-- 01 Kazan -->
+      <article class="kk-panel" id="kk-adim-01">
+        <div class="kk-node-wrap">
+          <button type="button" class="kk-node" aria-expanded="false" aria-controls="kk-card-01" aria-label="01 Kazan">
+            <img src="assets/kazan-only.png" alt="Büyük aşure kazanı">
+          </button>
+          <span class="kk-node-label">01 · Kazan</span>
+        </div>
+        <div class="kk-card" id="kk-card-01">
+          <h3>Ortak hazırlığın mekânı</h3>
+          <p>
+            Toplu hazırlanan aşure büyük kazanlarda pişirilmiştir. Bektaşi dergâhlarında dualar ve ritüeller eşliğinde yürütülen bu süreç, kazanı ortak emeğin ve topluluğun buluşma mekânına dönüştürür.
+          </p>
+        </div>
+      </article>
+
+      <!-- 02 Aşurelik -->
+      <article class="kk-panel" id="kk-adim-02">
+        <div class="kk-node-wrap">
+          <button type="button" class="kk-node" aria-expanded="false" aria-controls="kk-card-02" aria-label="02 Aşurelik">
+            <img src="assets/bowl-2.png" alt="Özel aşurelik ve sunum kabı">
+          </button>
+          <span class="kk-node-label">02 · Aşurelik</span>
+        </div>
+        <div class="kk-card" id="kk-card-02">
+          <h3>Sunumun ve ikramın biçimi</h3>
+          <p>
+            Osmanlı döneminde saray çevresinde kullanılan özel aşurelikler ve testiler, zamanla malzeme ve süsleme bakımından çeşitlenerek farklı toplumsal kesimlere yayılmıştır.
+          </p>
+        </div>
+      </article>
+
+      <!-- 03 Saray -->
+      <article class="kk-panel" id="kk-adim-03">
+        <div class="kk-node-wrap">
+          <button type="button" class="kk-node" aria-expanded="false" aria-controls="kk-card-03" aria-label="03 Saray">
+            <img src="assets/topluluk.png" alt="Topluluk ve kurumsal ikram">
+          </button>
+          <span class="kk-node-label">03 · Saray</span>
+        </div>
+        <div class="kk-card" id="kk-card-03">
+          <h3>İkramın kurumsallaşması</h3>
+          <p>
+            Saray mutfaklarında hazırlanan aşureler, Muharrem’in onundan itibaren özel testilerle saray dairelerine ve halka dağıtılırdı. Tekkelerin saraya aşure göndermesi ve devlet desteği, geleneğin kurumsal yönünü gösterir.
+          </p>
+        </div>
+      </article>
+
+      <!-- 04 Kâse -->
+      <article class="kk-panel" id="kk-adim-04">
+        <div class="kk-node-wrap">
+          <button type="button" class="kk-node" aria-expanded="false" aria-controls="kk-card-04" aria-label="04 Kâse">
+            <img src="assets/hand-asure.png" alt="Elinde aşure kâsesi sunan figür">
+          </button>
+          <span class="kk-node-label">04 · Kâse</span>
+        </div>
+        <div class="kk-card" id="kk-card-04">
+          <h3>Paylaşımın bireysel yüzü</h3>
+          <p>
+            Kazandan küçük kâselere bölünen aşure, toplu hazırlıktan bireysel ikrama geçişi simgeler. Kâse, ortak emeğin komşulara ve kişisel sofralara ulaştığı paylaşım aşamasıdır.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="kk-bottom-fruits" aria-label="Etkileşimli meyve süslemeleri">
+    <img class="kk-f1 kk-fruit-interactive" src="assets/pomegranate.png" alt="" draggable="false">
+    <img class="kk-f2 kk-fruit-interactive" src="assets/fig-cut.png" alt="" draggable="false">
+    <img class="kk-f3 kk-fruit-interactive" src="assets/apricot-half.png" alt="" draggable="false">
+    <img class="kk-f4 kk-fruit-interactive" src="assets/walnut-kernel.png" alt="" draggable="false">
+    <img class="kk-f5 kk-fruit-interactive" src="assets/almond.png" alt="" draggable="false">
+    <img class="kk-f6 kk-fruit-interactive" src="assets/raisin-purple.png" alt="" draggable="false">
+    <img class="kk-f7 kk-fruit-interactive" src="assets/fig-whole.png" alt="" draggable="false">
+    <img class="kk-f8 kk-fruit-interactive" src="assets/apricot-whole.png" alt="" draggable="false">
+    <img class="kk-f9 kk-fruit-interactive" src="assets/grape.png" alt="" draggable="false">
+    <img class="kk-f10 kk-fruit-interactive" src="assets/date-brown.png" alt="" draggable="false">
+    <img class="kk-f11 kk-fruit-interactive" src="assets/hazelnut.png" alt="" draggable="false">
+    <img class="kk-f12 kk-fruit-interactive" src="assets/walnut-shell.png" alt="" draggable="false">
+    <img class="kk-f13 kk-fruit-interactive" src="assets/star-anise.png" alt="" draggable="false">
+    <img class="kk-f14 kk-fruit-interactive" src="assets/wheat-head.png" alt="" draggable="false">
+  </div>
+</section>
+</div><!-- /.kk-scroll-spacer -->
+<div class="ritual-scroll-spacer" id="ritualScrollSpacer">
+<section class="ritual-section" id="paylasmaninRitueliSection" aria-label="Paylaşmanın Ritüeli">
+ <div class="ritual-inner">
+  <div class="ritual-map-stage" aria-label="Harita üzerinde üç paylaşım alanı">
+   <img class="ritual-map-img" src="assets/harita-golgesiz.png" alt="Türkiye haritası" loading="lazy">
+   <div class="ritual-pins-overlay">
+    <div class="ritual-pin ritual-pin--dergah" tabindex="0">
+     <img class="ritual-pin-img" src="assets/dergah.png" alt="Dergâh illüstrasyonu" loading="lazy">
+     <span class="ritual-pin-label">Dergâh</span>
+     <div class="ritual-hover-card" role="tooltip">
+      <strong>01 — Dergâhlar: Anma ve İnanç</strong>
+      <p>Osmanlı'da Bektaşi dergâhları ve tekkelerde aşure, dua ve anma eşliğinde toplu törenlerle hazırlanırdı. Alevi-Bektaşi geleneğinde Kerbela acısıyla ilişkilendirilen bu paylaşım, bereketin yanında ortak acıyı ve inanç hafızasını temsil eder.</p>
+     </div>
+    </div>
+    <div class="ritual-pin ritual-pin--ev" tabindex="0">
+     <img class="ritual-pin-img" src="assets/evler.png" alt="Ev illüstrasyonu" loading="lazy">
+     <span class="ritual-pin-label">Ev</span>
+     <div class="ritual-hover-card" role="tooltip">
+      <strong>02 — Evler: Komşuluk ve Kuşaklar Arası Bağ</strong>
+      <p>Dergâhların dışına çıkarak evlere yerleşen aşure; komşulara, akrabalara ve yakınlara ikram edilerek sürdürüldü. Kapıların çalınması ve tariflerin aktarılmasıyla komşuluk bağlarını ve aile hafızasını canlı tutan bir geleneğe dönüştü.</p>
+     </div>
+    </div>
+    <div class="ritual-pin ritual-pin--kamusal" tabindex="0">
+     <img class="ritual-pin-img" src="assets/kamusal.png" alt="Kamusal alan illüstrasyonu" loading="lazy">
+     <span class="ritual-pin-label">Kamusal Alan</span>
+     <div class="ritual-hover-card" role="tooltip">
+      <strong>03 — Kamusal Alan: Aidiyet ve Toplumsal Hafıza</strong>
+      <p>Günümüzde dernekler, belediyeler ve topluluklarca dağıtılan aşure; kimi yerlerde bereket ve dayanışmayı, kimi yerlerde Kerbela'yı anma ve matem kültürünü öne çıkararak dini kimlik ile toplumsal hafızayı görünür kılar.</p>
+     </div>
+    </div>
+   </div>
+   <div class="ritual-scroll-hint" id="ritualScrollHint" aria-hidden="true">
+    <span id="ritualScrollHintText">Kaydırarak keşfet</span>
+    <span class="ritual-scroll-dots">
+     <span class="ritual-scroll-dot" data-dot="0"></span>
+     <span class="ritual-scroll-dot" data-dot="1"></span>
+     <span class="ritual-scroll-dot" data-dot="2"></span>
+    </span>
+   </div>
+  </div>
+ </div>
+</section>
+</div>
+
+
+
+<script>
+/* ==================== 1. SAYFA FİZİK MOTORU ==================== */
+(()=>{
+ const canvas=document.getElementById('physicsCanvas');
+ const hero=document.getElementById('hero');
+ const heroTrack=document.getElementById('heroTrack');
+ const brandTitle=document.getElementById('brandTitle');
+ const ctx=canvas.getContext('2d',{alpha:true});
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ // Tüm ekranı dolduracak yoğunlukta malzeme adetleri
+ const files=[
+  ['fig-whole','İncir',2,'large'],['fig-cut','İncir · kesit',2,'large'],
+  ['walnut-shell','Ceviz · kabuk',2,'large'],['walnut-kernel','Ceviz · iç',2,'large'],
+  ['wheat-head','Buğday başağı',2,'large'],['chickpea','Nohut',3,'medium'],
+  ['date-brown','Hurma',3,'medium'],['black-seed','Çörek otu',4,'seed'],
+  ['pine-nut','Çam fıstığı',4,'seed'],['bean','Kuru fasulye',3,'medium'],
+  ['apricot-whole','Kayısı · bütün',2,'large'],['pomegranate','Nar',2,'large'],
+  ['hazelnut','Fındık',3,'medium'],['blossom','Çiçek',2,'large'],
+  ['sunflower-seed','Çekirdek',3,'seed'],['star-anise','Yıldız anason',2,'large'],
+  ['parsley','Yeşillik',2,'large'],['grain-single','Pirinç',18,'rice'],
+  ['apricot-half','Kayısı · yarım',2,'large'],['grape','Üzüm',2,'large'],
+  ['raisin-purple','Kuru üzüm',3,'medium'],['almond','Badem',3,'medium']
+ ];
+
+ const sprites=[];let bodies=[];let W=0,H=0,DPR=1,dragged=null,pointer={x:-9999,y:-9999},lastTime=0,elapsed=0,ready=false;
+ let scrollProgress=0;
+ const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+ const imgPromises=files.map(([id,label,count,cat])=>new Promise(resolve=>{
+   const img=new Image();
+   img.onload=()=>resolve({id,label,count,cat,img,ok:true});
+   img.onerror=()=>resolve({id,label,count,cat,img,ok:false});
+   img.src='assets/'+id+'.png';
+ }));
+
+ function updateHeroScroll(){
+  if(!heroTrack)return;
+  const rect=heroTrack.getBoundingClientRect();
+  const travel=Math.max(1,heroTrack.offsetHeight-window.innerHeight);
+  const raw=clamp(-rect.top/travel,0,1);
+  scrollProgress=clamp(raw/0.78,0,1);
+  const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
+
+  if(brandTitle){
+   const titleP=clamp((eased-0.18)/0.72,0,1);
+   brandTitle.style.opacity=titleP.toFixed(3);
+   brandTitle.style.transform=`translate(-50%,-50%) scale(${(0.92+titleP*0.08).toFixed(4)})`;
+  }
+ }
+
+ function resize(){
+  const r=hero.getBoundingClientRect();
+  W=Math.max(1,r.width);H=Math.max(1,r.height);
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
+  canvas.style.width=W+'px';canvas.style.height=H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(ready){
+   for(const b of bodies){
+    b.x=clamp(b.x,b.r+2,W-b.r-2);
+    b.y=clamp(b.y,-b.r,H-b.r-8);
+   }
+  }
+ }
+
+ function makeBodies(){
+  const available=sprites.filter(s=>s.ok);let index=0;
+  for(const s of available){
+   const mobile=W<650;
+   const amount=s.cat==='rice'?(mobile?7:12):(s.cat==='seed'?(mobile?Math.max(1,Math.round(s.count*.6)):s.count):(mobile?Math.max(1,Math.round(s.count*.55)):s.count));
+   for(let i=0;i<amount;i++){
+    const base=s.cat==='rice'?(mobile?rand(17,24):rand(21,30)):(s.cat==='seed'?(mobile?rand(26,38):rand(34,48)):(s.cat==='medium'?(mobile?rand(54,80):rand(80,112)):(mobile?rand(70,104):rand(102,150))));
+    let w=base,h=base*(s.img.height/s.img.width);
+    const maxH=s.cat==='rice'?(mobile?44:58):(s.cat==='seed'?(mobile?54:70):(s.cat==='medium'?(mobile?108:146):(mobile?142:188)));
+    if(h>maxH){const k=maxH/h;w*=k;h*=k;}
+    if(w>W*.26){const k=W*.26/w;w*=k;h*=k;}
+    const r=Math.max((s.cat==='rice'||s.cat==='seed')?5:12,Math.max(w,h)*.33);
+    bodies.push({
+     id:index++,img:s.img,label:s.label,w,h,r,
+     x:rand(r+2,W-r-2),
+     y:-h-rand(10,120),
+     vx:rand(-1.2,1.2),vy:rand(3.0,6.0),
+     angle:rand(-Math.PI,Math.PI),spin:rand(-.014,.014),
+     mass:Math.max(.7,(w*h)/6000),
+     drag:false,started:false,startAt:rand(0,750),shadow:rand(6,11),
+     drainOrder:Math.random()
+    });
+   }
+  }
+  bodies.sort(()=>Math.random()-.5);
+ }
+
+ function hitTest(x,y){
+  for(let i=bodies.length-1;i>=0;i--){
+   const b=bodies[i];
+   if(b.hiddenByScroll)continue;
+   const dx=x-b.x,dy=y-b.y;
+   const a=-b.angle,c=Math.cos(a),s=Math.sin(a),lx=dx*c-dy*s,ly=dx*s+dy*c;
+   if(Math.abs(lx)<b.w*.52&&Math.abs(ly)<b.h*.52)return b;
+  }
+  return null;
+ }
+
+ function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+
+ canvas.addEventListener('pointerdown',e=>{
+  const p=pointerPos(e);pointer=p;const b=hitTest(p.x,p.y);if(!b)return;
+  dragged=b;b.drag=true;b.vx=0;b.vy=0;b.offsetX=b.x-p.x;b.offsetY=b.y-p.y;b.lastPX=p.x;b.lastPY=p.y;
+  canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ canvas.addEventListener('pointermove',e=>{
+  const p=pointerPos(e);pointer=p;
+  if(dragged){
+   const b=dragged;b.x=clamp(p.x+b.offsetX,b.r,W-b.r);b.y=clamp(p.y+b.offsetY,b.r,H-b.r-2);
+   b.vx=(p.x-b.lastPX)*.82;b.vy=(p.y-b.lastPY)*.82;b.lastPX=p.x;b.lastPY=p.y;e.preventDefault();
+  }else{
+   canvas.style.cursor=hitTest(p.x,p.y)?'grab':'default';
+  }
+ });
+ function release(){if(!dragged)return;dragged.drag=false;dragged.vx=clamp(dragged.vx,-16,16);dragged.vy=clamp(dragged.vy,-16,16);dragged=null;canvas.classList.remove('dragging');}
+ canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',release);
+
+ function wakeNearby(target){
+  for(const b of bodies){
+   if(!b.started||b.drag)continue;
+   if(Math.hypot(b.x-target.x,b.y-target.y)<(b.r+target.r)*1.6){
+    b.sleep=false;b.sleepTime=0;
+   }
+  }
+ }
+
+ function collide(a,b){
+  if(a.sleep&&b.sleep)return;
+  const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||.001,min=a.r+b.r;
+  if(dist>=min)return;
+  const nx=dx/dist,ny=dy/dist,overlap=min-dist;
+  if(a.drag&&b.drag)return;
+  if(a.drag){
+   b.sleep=false;b.sleepTime=0;
+   b.x+=nx*overlap;b.y+=ny*overlap;
+   const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+   if(vn<0){b.vx-=1.25*vn*nx;b.vy-=1.25*vn*ny;}
+   return;
+  }
+  if(b.drag){
+   a.sleep=false;a.sleepTime=0;
+   a.x-=nx*overlap;a.y-=ny*overlap;
+   const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+   if(vn>0){a.vx-=1.25*vn*nx;a.vy-=1.25*vn*ny;}
+   return;
+  }
+  const slop=0.6;
+  const corrOverlap=Math.max(0,overlap-slop);
+  if(corrOverlap>0){
+   const total=a.mass+b.mass;
+   const moveA=corrOverlap*(b.mass/total)*0.55;
+   const moveB=corrOverlap*(a.mass/total)*0.55;
+   if(!a.sleep){a.x-=nx*moveA;a.y-=ny*moveA;}
+   if(!b.sleep){b.x+=nx*moveB;b.y+=ny*moveB;}
+  }
+  const rvx=b.vx-a.vx,rvy=b.vy-a.vy,vn=rvx*nx+rvy*ny;
+  if(vn<0){
+   const relSpeed=Math.abs(vn);
+   const restitution=relSpeed<2.2?0:.18;
+   const invA=a.sleep?0:1/a.mass;
+   const invB=b.sleep?0:1/b.mass;
+   const denom=invA+invB;
+   if(denom>0){
+    const impulse=-(1+restitution)*vn/denom;
+    if(!a.sleep){a.vx-=impulse*nx*invA;a.vy-=impulse*ny*invA;}
+    if(!b.sleep){b.vx+=impulse*nx*invB;b.vy+=impulse*ny*invB;}
+    const tx=-ny,ty=nx,vt=rvx*tx+rvy*ty,friction=clamp(vt*.08,-.35,.35);
+    if(!a.sleep){a.vx+=friction*tx;a.vy+=friction*ty;}
+    if(!b.sleep){b.vx-=friction*tx;b.vy-=friction*ty;}
+   }
+  }
+ }
+
+ function step(dt){
+  const scale=Math.min(1.5,dt/16.667);elapsed+=dt;
+
+  for(const b of bodies){
+   if(elapsed<b.startAt)continue;
+   b.started=true;
+   b.hiddenByScroll=false;
+   if(b.drag){b.sleep=false;b.sleepTime=0;wakeNearby(b);continue;}
+   if(b.sleep)continue;
+
+   b.vy+=1.45*scale;
+   b.x+=b.vx*scale;
+   b.y+=b.vy*scale;
+   b.angle+=b.spin*scale;
+   b.spin*=Math.pow(.90,scale);
+   if(Math.abs(b.spin)<.001)b.spin=0;
+   b.vx*=Math.pow(.985,scale);
+   b.vy*=Math.pow(.992,scale);
+
+   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.30;b.spin+=.001;}
+   if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.30;b.spin-=.001;}
+   if(b.y>H-b.r-5){
+    b.y=H-b.r-5;
+    if(b.vy>0)b.vy=Math.abs(b.vy)<2.2?0:-b.vy*.12;
+    b.vx*=.72;b.spin*=.72;
+    if(Math.abs(b.vx)<.12)b.vx=0;
+    if(Math.abs(b.spin)<.0012)b.spin=0;
+   }
+  }
+
+  for(let pass=0;pass<6;pass++){
+   for(let i=0;i<bodies.length;i++){
+    const a=bodies[i];
+    if(!a.started)continue;
+    for(let j=i+1;j<bodies.length;j++){
+     const b=bodies[j];
+     if(!b.started)continue;
+     collide(a,b);
+    }
+   }
+  }
+
+  for(const b of bodies){
+   if(!b.started||b.drag||b.sleep)continue;
+   if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.25;}
+   if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.25;}
+   if(b.y>H-b.r-5){
+    b.y=H-b.r-5;
+    if(b.vy>0)b.vy=Math.abs(b.vy)<2.2?0:-b.vy*.12;
+   }
+  }
+
+  for(const b of bodies){
+   if(!b.drag&&b.started&&!b.sleep){
+    b.vx=clamp(b.vx,-24,24);b.vy=clamp(b.vy,-28,28);
+    const speed=Math.hypot(b.vx,b.vy);
+    const onFloorOrSlow=b.y>=H-b.r-7||speed<0.45;
+    if(onFloorOrSlow&&speed<0.45&&Math.abs(b.spin)<0.002){
+     b.sleepTime=(b.sleepTime||0)+dt;
+     if(b.sleepTime>260){
+      b.vx=0;b.vy=0;b.spin=0;b.sleep=true;
+     }
+    }else{
+     b.sleepTime=0;
+    }
+   }
+  }
+ }
+
+ function draw(){
+  ctx.clearRect(0,0,W,H);
+
+  for(const b of bodies){
+   if(!b.started)continue;
+   ctx.save();
+   ctx.globalAlpha=1;
+   ctx.translate(b.x,b.y);
+   ctx.rotate(b.angle);
+   ctx.shadowColor='rgba(20,20,20,.22)';
+   ctx.shadowBlur=b.shadow;
+   ctx.shadowOffsetX=1;
+   ctx.shadowOffsetY=7;
+   ctx.drawImage(b.img,-b.w/2,-b.h/2,b.w,b.h);
+   ctx.restore();
+  }
+ }
+
+ function frame(now){
+  if(!lastTime)lastTime=now;
+  const dt=Math.min(32,now-lastTime);
+  lastTime=now;
+  step(dt);
+  draw();
+  requestAnimationFrame(frame);
+ }
+
+ Promise.all(imgPromises).then(loaded=>{
+  sprites.push(...loaded);resize();makeBodies();ready=true;updateHeroScroll();
+  if(reduceMotion){
+   elapsed=99999;
+   for(const b of bodies){b.started=true;b.startAt=0;b.y=rand(b.r,H-b.r-5);b.x=rand(b.r,W-b.r);b.vx=0;b.vy=0;}
+  }
+  requestAnimationFrame(frame);
+ });
+
+ window.addEventListener('scroll',updateHeroScroll,{passive:true});
+ window.addEventListener('resize',updateHeroScroll);
+ const ro=new ResizeObserver(()=>resize());ro.observe(hero);
+ window.addEventListener('orientationchange',()=>setTimeout(resize,180));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastTime=performance.now();});
+})();
+
+/* ==================== 2. VE 3. SAYFA SCROLL & HOVER ETKİLEŞİMLERİ ==================== */
+(()=>{
+ const chapterTrack=document.getElementById('chapter');
+ const chapterSticky=document.getElementById('chapterSticky');
+ const stage=document.getElementById('cauldronStage');
+ const steamCard=document.getElementById('steamCard');
+ const potWrap=document.getElementById('potWrap');
+ const steamWrap=document.getElementById('potSteamWrap');
+
+ const equipeTrack=document.getElementById('equipe');
+ const equipeSticky=document.getElementById('equipeSticky');
+ const equipeGlow=document.getElementById('equipeGlow');
+ const equipeFloaters=document.getElementById('equipeFloaters');
+ const equipeViewport=document.getElementById('equipeViewport');
+ const equipeRail=document.getElementById('equipeRail');
+ const cards=equipeRail?Array.from(equipeRail.querySelectorAll('.story-card')):[];
+
+ /* 3. Sayfa arka planında büyük, birbirini sıkıştıran ve çarpışan meyveler/malzemeler */
+ if(equipeFloaters){
+  const fCanvas=document.createElement('canvas');
+  fCanvas.setAttribute('aria-hidden','true');
+  equipeFloaters.appendChild(fCanvas);
+  const fCtx=fCanvas.getContext('2d',{alpha:true});
+  const reduceMotionS3=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fruitAssets=[
+   'pomegranate.png','fig-cut.png','apricot-whole.png','walnut-kernel.png',
+   'fig-whole.png','grape.png','date-brown.png','apricot-half.png',
+   'walnut-shell.png','star-anise.png','wheat-head.png','hazelnut.png',
+   'almond.png','raisin-purple.png','chickpea.png','bean.png','parsley.png'
+  ];
+  let fW=0,fH=0,fDPR=1,fBodies=[],fReady=false,fLast=0,fVisible=false;
+  const fRand=(a,b)=>a+Math.random()*(b-a);
+  const fClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+  function resizeFloaters(){
+   const r=equipeFloaters.getBoundingClientRect();
+   const newW=Math.max(1,r.width),newH=Math.max(1,r.height);
+   fDPR=Math.min(2,window.devicePixelRatio||1);
+   fCanvas.width=Math.round(newW*fDPR);
+   fCanvas.height=Math.round(newH*fDPR);
+   fCanvas.style.width=newW+'px';
+   fCanvas.style.height=newH+'px';
+   fCtx.setTransform(fDPR,0,0,fDPR,0,0);
+   if(fReady&&fW>0&&fH>0){
+    const sx=newW/fW,sy=newH/fH;
+    for(const b of fBodies){
+     b.x=fClamp(b.x*sx,b.r,newW-b.r);
+     b.y=fClamp(b.y*sy,b.r,newH-b.r);
+    }
+   }
+   fW=newW;fH=newH;
+  }
+
+  function initFruitBodies(loadedImgs){
+   const valid=loadedImgs.filter(item=>item.ok);
+   if(!valid.length)return;
+   const mobile=fW<680;
+   const count=mobile?22:34;
+   const minDim=Math.min(fW,fH);
+   const cols=mobile?5:7;
+   const rows=Math.ceil(count/cols);
+   fBodies=[];
+   for(let i=0;i<count;i++){
+    const item=valid[i%valid.length];
+    const baseSize=mobile
+     ?fRand(Math.max(82,minDim*0.15),Math.max(132,minDim*0.23))
+     :fRand(Math.max(125,minDim*0.16),Math.max(205,minDim*0.25));
+    const aspect=item.img.height/Math.max(1,item.img.width);
+    let w=baseSize,h=baseSize*aspect;
+    if(h>baseSize*1.28){const k=(baseSize*1.28)/h;w*=k;h*=k;}
+    const r=Math.max(w,h)*0.40;
+    const col=i%cols,row=Math.floor(i/cols);
+    const cellW=fW/cols,cellH=fH/rows;
+    const x=fClamp((col+0.5)*cellW+fRand(-cellW*0.36,cellW*0.36),r+4,fW-r-4);
+    const y=fClamp((row+0.5)*cellH+fRand(-cellH*0.36,cellH*0.36),r+4,fH-r-4);
+    const speed=fRand(0.85,2.20);
+    const dir=fRand(0,Math.PI*2);
+    fBodies.push({
+     img:item.img,
+     w,h,r,x,y,
+     vx:Math.cos(dir)*speed,
+     vy:Math.sin(dir)*speed,
+     angle:fRand(-Math.PI,Math.PI),
+     spin:fRand(-0.011,0.011),
+     mass:Math.max(1,(w*h)/7500),
+     opacity:fRand(0.45,0.68),
+     phase:fRand(0,Math.PI*2)
+    });
+   }
+   // Başlangıçta üst üste binmeleri çözerek sıkışık ama ayrık yerleşim oluştur
+   for(let iter=0;iter<16;iter++){
+    for(let i=0;i<fBodies.length;i++){
+     for(let j=i+1;j<fBodies.length;j++){
+      const a=fBodies[i],b=fBodies[j];
+      const dx=b.x-a.x,dy=b.y-a.y;
+      const dist=Math.hypot(dx,dy)||0.01;
+      const minD=(a.r+b.r)*0.94;
+      if(dist<minD){
+       const nx=dx/dist,ny=dy/dist,push=(minD-dist)*0.5;
+       a.x=fClamp(a.x-nx*push,a.r,fW-a.r);
+       a.y=fClamp(a.y-ny*push,a.r,fH-a.r);
+       b.x=fClamp(b.x+nx*push,b.r,fW-b.r);
+       b.y=fClamp(b.y+ny*push,b.r,fH-b.r);
+      }
+     }
+    }
+   }
+   fReady=true;
+  }
+
+  function collideFruits(a,b){
+   const dx=b.x-a.x,dy=b.y-a.y;
+   const dist=Math.hypot(dx,dy)||0.001;
+   const minD=(a.r+b.r)*0.95;
+   if(dist>=minD)return;
+   const nx=dx/dist,ny=dy/dist;
+   const overlap=minD-dist;
+   const totalMass=a.mass+b.mass;
+   const moveA=overlap*(b.mass/totalMass);
+   const moveB=overlap*(a.mass/totalMass);
+   a.x-=nx*moveA;
+   a.y-=ny*moveA;
+   b.x+=nx*moveB;
+   b.y+=ny*moveB;
+
+   const rvx=b.vx-a.vx,rvy=b.vy-a.vy;
+   const vn=rvx*nx+rvy*ny;
+   if(vn<0){
+    const restitution=0.88;
+    const impulse=-(1+restitution)*vn/(1/a.mass+1/b.mass);
+    a.vx-=impulse*nx/a.mass;
+    a.vy-=impulse*ny/a.mass;
+    b.vx+=impulse*nx/b.mass;
+    b.vy+=impulse*ny/b.mass;
+    const tx=-ny,ty=nx;
+    const vt=rvx*tx+rvy*ty;
+    a.spin=fClamp(a.spin-vt*0.00045,-0.025,0.025);
+    b.spin=fClamp(b.spin+vt*0.00045,-0.025,0.025);
+   }
+  }
+
+  function stepFruits(dt){
+   if(!fReady||reduceMotionS3)return;
+   const scale=Math.min(2,dt/16.667);
+   const pad=12;
+   const cx=fW*0.5,cy=fH*0.5;
+   for(const b of fBodies){
+    b.phase+=0.015*scale;
+    // Merkeze doğru hafif bir toplama çekimi ile meyvelerin birbirini sıkıştırmasını sağla
+    const toCx=cx-b.x,toCy=cy-b.y;
+    const cDist=Math.hypot(toCx,toCy)||1;
+    b.vx+=(toCx/cDist)*0.018*scale+Math.cos(b.phase)*0.016*scale;
+    b.vy+=(toCy/cDist)*0.018*scale+Math.sin(b.phase*1.1)*0.016*scale;
+
+    b.x+=b.vx*scale;
+    b.y+=b.vy*scale;
+    b.angle+=b.spin*scale;
+    b.spin*=Math.pow(0.994,scale);
+
+    // Ekran kenarlarından sekme (birbirlerini sıkıştıracak şekilde içeride kalırlar)
+    if(b.x<b.r-pad){b.x=b.r-pad;b.vx=Math.abs(b.vx)*0.94;b.spin+=0.002;}
+    if(b.x>fW-b.r+pad){b.x=fW-b.r+pad;b.vx=-Math.abs(b.vx)*0.94;b.spin-=0.002;}
+    if(b.y<b.r-pad){b.y=b.r-pad;b.vy=Math.abs(b.vy)*0.94;b.spin-=0.002;}
+    if(b.y>fH-b.r+pad){b.y=fH-b.r+pad;b.vy=-Math.abs(b.vy)*0.94;b.spin+=0.002;}
+
+    const spd=Math.hypot(b.vx,b.vy);
+    if(spd<0.55){
+     const a=fRand(0,Math.PI*2);
+     b.vx+=Math.cos(a)*0.35;
+     b.vy+=Math.sin(a)*0.35;
+    }else if(spd>4.4){
+     b.vx=(b.vx/spd)*4.4;
+     b.vy=(b.vy/spd)*4.4;
+    }
+   }
+   // Çoklu çarpışma ve sıkışma geçişi
+   for(let pass=0;pass<3;pass++){
+    for(let i=0;i<fBodies.length;i++){
+     for(let j=i+1;j<fBodies.length;j++){
+      collideFruits(fBodies[i],fBodies[j]);
+     }
+    }
+   }
+  }
+
+  function drawFruits(){
+   if(!fReady)return;
+   fCtx.clearRect(0,0,fW,fH);
+   for(const b of fBodies){
+    fCtx.save();
+    fCtx.globalAlpha=b.opacity;
+    fCtx.translate(b.x,b.y);
+    fCtx.rotate(b.angle);
+    fCtx.shadowColor='rgba(34,10,42,.28)';
+    fCtx.shadowBlur=16;
+    fCtx.shadowOffsetX=2;
+    fCtx.shadowOffsetY=10;
+    fCtx.drawImage(b.img,-b.w/2,-b.h/2,b.w,b.h);
+    fCtx.restore();
+   }
+  }
+
+  function fruitLoop(now){
+   if(!fLast)fLast=now;
+   const dt=Math.min(34,now-fLast);
+   fLast=now;
+   if(fVisible){
+    stepFruits(dt);
+    drawFruits();
+   }
+   requestAnimationFrame(fruitLoop);
+  }
+
+  const fPromises=fruitAssets.map(name=>new Promise(res=>{
+   const img=new Image();
+   img.onload=()=>res({img,ok:true});
+   img.onerror=()=>res({img,ok:false});
+   img.src='assets/'+name;
+  }));
+
+  Promise.all(fPromises).then(loaded=>{
+   resizeFloaters();
+   initFruitBodies(loaded);
+   drawFruits();
+   requestAnimationFrame(fruitLoop);
+  });
+
+  const fRo=new ResizeObserver(()=>resizeFloaters());
+  fRo.observe(equipeFloaters);
+
+  if('IntersectionObserver' in window&&equipeTrack){
+   const io=new IntersectionObserver(entries=>{
+    fVisible=entries.some(en=>en.isIntersecting);
+    if(fVisible)fLast=performance.now();
+   },{threshold:0.02});
+   io.observe(equipeTrack);
+  }else{
+   fVisible=true;
+  }
+ }
+
+ const dots=Array.from(document.querySelectorAll('.page-dot'));
+ const sections=[
+  document.getElementById('heroTrack'),
+  chapterTrack,
+  equipeTrack,
+  document.getElementById('memory'),
+  document.getElementById('doorTrack'),
+  document.getElementById('communityTrack'),
+  document.getElementById('culturesTrack'),
+  document.getElementById('kazandanKaseyeSection'),
+  document.getElementById('paylasmaninRitueliSection')
+ ];
+
+ const clamp01=v=>Math.max(0,Math.min(1,v));
+ const easeInOutCubic=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ let currentSlideIdx=0;
+
+ function scrollToSlide(idx){
+  if(!equipeTrack||!cards.length)return;
+  const clamped=Math.max(0,Math.min(cards.length-1,idx));
+  const maxScroll=equipeTrack.offsetHeight-window.innerHeight;
+  const ratio=cards.length>1?clamped/(cards.length-1):0;
+  window.scrollTo({top:equipeTrack.offsetTop+maxScroll*ratio,behavior:'smooth'});
+ }
+
+ /* 2. Sayfa Kazan & Buhar Etkileşimi */
+ if(stage&&potWrap){
+  stage.addEventListener('pointermove',e=>{
+   const rect=stage.getBoundingClientRect();
+   const nx=((e.clientX-rect.left)/Math.max(1,rect.width)-0.5)*2;
+   if(chapterSticky){
+    chapterSticky.style.setProperty('--kitchen-y',`${(nx*-9).toFixed(1)}px`);
+    chapterSticky.style.setProperty('--kitchen-x',`${(nx*10).toFixed(1)}px`);
+   }
+   stage.style.setProperty('--hover','1');
+   if(steamWrap){
+    steamWrap.style.transform=`translateX(calc(-50% + ${(nx*14).toFixed(1)}px)) skewX(${(nx*4).toFixed(1)}deg)`;
+   }
+  });
+  stage.addEventListener('pointerleave',()=>{
+   if(chapterSticky)chapterSticky.style.setProperty('--kitchen-x','0px');
+   stage.style.setProperty('--hover','0');
+   if(steamWrap){
+    steamWrap.style.transform='translateX(-50%)';
+   }
+  });
+  potWrap.addEventListener('click',()=>{
+   if(!chapterTrack)return;
+   const maxScroll=chapterTrack.offsetHeight-window.innerHeight;
+   const targetY=chapterTrack.offsetTop+maxScroll*0.62;
+   window.scrollTo({top:targetY,behavior:'smooth'});
+  });
+ }
+
+ /* 3. Sayfa Paralaks, 3B Kart Eğimi ve Sürükle-Kaydır Etkileşimi */
+ if(equipeSticky){
+  equipeSticky.addEventListener('pointermove',e=>{
+   const r=equipeSticky.getBoundingClientRect();
+   const px=e.clientX-r.left;
+   const py=e.clientY-r.top;
+   const nx=(px/Math.max(1,r.width)-0.5)*2;
+   const ny=(py/Math.max(1,r.height)-0.5)*2;
+   equipeSticky.style.setProperty('--mx',nx.toFixed(3));
+   equipeSticky.style.setProperty('--my',ny.toFixed(3));
+   if(equipeGlow){
+    equipeGlow.style.setProperty('--gx',`${px.toFixed(1)}px`);
+    equipeGlow.style.setProperty('--gy',`${py.toFixed(1)}px`);
+   }
+  });
+  equipeSticky.addEventListener('pointerleave',()=>{
+   equipeSticky.style.setProperty('--mx','0');
+   equipeSticky.style.setProperty('--my','0');
+  });
+ }
+
+ cards.forEach((card,idx)=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect();
+   const nx=(e.clientX-r.left)/Math.max(1,r.width)-0.5;
+   const ny=(e.clientY-r.top)/Math.max(1,r.height)-0.5;
+   card.style.setProperty('--rx',`${(-ny*7).toFixed(2)}deg`);
+   card.style.setProperty('--ry',`${(nx*8).toFixed(2)}deg`);
+  });
+  card.addEventListener('pointerleave',()=>{
+   card.style.setProperty('--rx','0deg');
+   card.style.setProperty('--ry','0deg');
+  });
+  card.addEventListener('click',e=>{
+   if(dragMoved)return;
+   if(e.target.closest('a'))return;
+   if(idx===currentSlideIdx && idx<cards.length-1){
+    scrollToSlide(idx+1);
+   }else{
+    scrollToSlide(idx);
+   }
+  });
+ });
+
+ /* 3. Sayfa deste üzerinde sürükleyerek gezinme */
+ let isDraggingRail=false,dragStartX=0,dragStartScrollY=0,dragMoved=false;
+ if(equipeViewport&&equipeTrack){
+  equipeViewport.addEventListener('pointerdown',e=>{
+   if(e.button!==0)return;
+   isDraggingRail=true;
+   dragMoved=false;
+   dragStartX=e.clientX;
+   dragStartScrollY=window.scrollY;
+   equipeViewport.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove',e=>{
+   if(!isDraggingRail)return;
+   const dx=e.clientX-dragStartX;
+   if(Math.abs(dx)>6)dragMoved=true;
+   if(dragMoved){
+    window.scrollTo({top:dragStartScrollY-dx*1.45,behavior:'auto'});
+   }
+  });
+  window.addEventListener('pointerup',()=>{
+   if(!isDraggingRail)return;
+   isDraggingRail=false;
+   equipeViewport.classList.remove('is-dragging');
+   setTimeout(()=>{dragMoved=false;},40);
+  });
+ }
+
+ dots.forEach(dot=>{
+  dot.addEventListener('click',()=>{
+   const target=document.querySelector(dot.dataset.target);
+   if(!target)return;
+   window.scrollTo({top:target.offsetTop,behavior:'smooth'});
+  });
+ });
+
+ document.querySelectorAll('.topic-list a[data-slide]').forEach(link=>{
+  link.addEventListener('click',e=>{
+   e.preventDefault();
+   const idx=Number(link.dataset.slide)||0;
+   scrollToSlide(idx);
+  });
+ });
+
+ let ticking=false;
+ function updateScroll(){
+  ticking=false;
+  const vh=window.innerHeight||1;
+
+  if(chapterTrack&&stage){
+   const rect=chapterTrack.getBoundingClientRect();
+   const scrollable=Math.max(1,rect.height-vh);
+   const rawP=clamp01(-rect.top/scrollable);
+   const animP=easeInOutCubic(clamp01((rawP-0.03)/0.72));
+   stage.style.setProperty('--p',animP.toFixed(4));
+   if(chapterSticky)chapterSticky.style.setProperty('--kitchen-y',`${((rawP-.5)*-22).toFixed(1)}px`);
+   const inView=rect.top<vh*0.85 && rect.bottom>vh*0.15;
+   if(chapterSticky)chapterSticky.classList.toggle('in-view',inView);
+   const revealed=animP>0.38;
+   stage.classList.toggle('is-revealed',revealed);
+   if(steamCard)steamCard.setAttribute('aria-hidden',revealed?'false':'true');
+  }
+
+  if(equipeTrack&&equipeRail&&cards.length){
+   const rect=equipeTrack.getBoundingClientRect();
+   const scrollable=Math.max(1,rect.height-vh);
+   const p=clamp01(-rect.top/scrollable);
+   const totalTransitions=Math.max(1,cards.length-1);
+   const exactStep=p*totalTransitions;
+   const vw=window.innerWidth||1200;
+
+   currentSlideIdx=Math.min(cards.length-1,Math.round(exactStep));
+
+   cards.forEach((card,i)=>{
+    const delta=exactStep-i;
+    const isActive=(i===currentSlideIdx);
+    card.classList.toggle('is-active',isActive);
+
+    if(delta>0){
+     // Kaydırıldıkça sırayla sağa - sola - sağa - sola yanlara dağılır
+     const progress=clamp01(delta);
+     const eased=1-Math.pow(1-progress,2.2);
+     const dir=(i%2===0)?1:-1;
+     const throwX=dir*eased*(vw*0.68+240);
+     const throwY=-Math.sin(Math.min(1,progress)*Math.PI)*36 + eased*44;
+     const throwRot=dir*eased*26;
+     const opacity=clamp01(1-Math.max(0,(progress-0.58)/0.42));
+     card.style.zIndex=String(40+cards.length-i);
+     card.style.opacity=opacity.toFixed(3);
+     card.style.pointerEvents=progress<0.35?'auto':'none';
+     card.style.transform=`translate3d(${throwX.toFixed(1)}px, ${throwY.toFixed(1)}px, 0) rotate(${throwRot.toFixed(2)}deg) scale(${(1-eased*0.04).toFixed(3)})`;
+    }else{
+     // Destede altta bekleyen kartlar
+     const depth=-delta;
+     const clampedDepth=Math.min(depth,4);
+     const stackScale=1-clampedDepth*0.032;
+     const stackY=clampedDepth*6;
+     const stackOpacity=depth>4.5?0:1;
+     const rx=isActive?'var(--rx)':'0deg';
+     const ry=isActive?'var(--ry)':'0deg';
+     card.style.zIndex=String(30-i);
+     card.style.opacity=stackOpacity.toFixed(3);
+     card.style.pointerEvents=depth<0.5?'auto':'none';
+     card.style.transform=`perspective(1100px) rotateX(${rx}) rotateY(${ry}) translate3d(0px, ${stackY.toFixed(1)}px, 0) scale(${stackScale.toFixed(3)})`;
+    }
+   });
+  }
+
+  let activeSection=0;
+  sections.forEach((sec,idx)=>{
+   if(!sec)return;
+   const r=sec.getBoundingClientRect();
+   if(r.top<=vh*0.45)activeSection=idx;
+  });
+  if(typeof lastActiveSection==='undefined'){
+   lastActiveSection=activeSection;
+  }else if(activeSection!==lastActiveSection){
+   const wipe=document.getElementById('sceneWipe');
+   if(wipe && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    wipe.classList.remove('play','reverse');
+    if(activeSection<lastActiveSection)wipe.classList.add('reverse');
+    void wipe.offsetWidth;
+    wipe.classList.add('play');
+   }
+   lastActiveSection=activeSection;
+  }
+  dots.forEach((d,idx)=>d.classList.toggle('active',idx===activeSection));
+ }
+
+ function onScroll(){
+  if(!ticking){
+   ticking=true;
+   requestAnimationFrame(updateScroll);
+  }
+ }
+
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',updateScroll);
+ updateScroll();
+})();
+
+/* 4. SAYFA: Başlangıçta sayfa boş açılır; kaydırdıkça sağdan yumuşak kıvrımlı dev dalga gemiyle birlikte gelir, katmanlar ince ve zariftir; kaydırdıkça sırasıyla 1., 2. ve 3. dalga katmanları açılır ve içindeki metinler görünür. */
+(()=>{
+ const section=document.getElementById('memory'),canvas=document.getElementById('memoryWaves'),ship=document.getElementById('memoryShip'),copy=document.getElementById('memoryCopy'),memoryGlow=document.getElementById('memoryGlow');
+ const waveItems=Array.from(document.querySelectorAll('#memoryWaveItems .memory-wave-item'));
+ if(!section||!canvas||!ship)return;
+ const sticky=section.querySelector('.memory-sticky'),ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,t=0,mouseX=0,mouseY=0,pointerPx=-9999,pointerPy=-9999,scrollP=0,currentP=0;
+ let bounceY=0,bounceVel=0,lastTargetY=null,copyHover=false;
+ let activeWaveLayer=-1,hoveredCardLayer=-1;
+ const itemStates=waveItems.map(()=>({hover:0,pulse:0}));
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const easeInOutSine=x=>-(Math.cos(Math.PI*x)-1)/2;
+ const easeOutCubic=x=>1-Math.pow(1-x,3);
+ const easeOutBack=x=>{
+  const c1=1.70158,c3=c1+1;
+  return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);
+ };
+
+ // Top gibi düşüp hafifçe zıplayan eğri (0 -> 1)
+ function ballDropEase(x){
+  if(x<=0)return 0;
+  if(x>=1)return 1;
+  if(x<0.58){
+   const u=x/0.58;
+   return u*u;
+  }else if(x<0.80){
+   const u=(x-0.58)/0.22;
+   return 1 - 0.14*Math.sin(u*Math.PI);
+  }else if(x<0.93){
+   const u=(x-0.80)/0.13;
+   return 1 - 0.055*Math.sin(u*Math.PI);
+  }else{
+   const u=(x-0.93)/0.07;
+   return 1 - 0.018*Math.sin(u*Math.PI);
+  }
+ }
+
+ function resize(){
+  const r=sticky.getBoundingClientRect();
+  w=Math.max(1,r.width);
+  h=Math.max(1,r.height);
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';
+  canvas.style.height=h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+
+ function getSceneProgress(){
+  const rect=section.getBoundingClientRect();
+  const vh=window.innerHeight||1;
+  const travel=Math.max(1,section.offsetHeight-vh);
+  scrollP=clamp(-rect.top/travel,0,1);
+  return scrollP;
+ }
+
+ // Ana metnin alt sınırını ölçerek mavi dalgaların sol tarafta ana metnin üstüne çıkmasını engelle
+ function getMaxSafeWaveTopLeft(){
+  if(!copy)return h*0.44;
+  const copyBottom=copy.offsetTop + copy.offsetHeight;
+  return clamp(copyBottom + Math.max(18, h*0.024), h*0.33, h*0.54);
+ }
+
+ // Kaydırdıkça sırasıyla açılan 3 ince dalga katmanının açıklık oranları (0 -> 1)
+ function getLayerReveal(layerIdx, p){
+  const ranges=[
+   [0.10, 0.36], // 1. katman önce açılır
+   [0.36, 0.62], // 2. katman ardından açılır
+   [0.62, 0.88]  // 3. katman en son açılır
+  ];
+  const [s, e]=ranges[layerIdx]||[0.10, 0.36];
+  return easeInOutSine(clamp((p - s)/(e - s), 0, 1));
+ }
+
+ // Yumuşak, keskin olmayan (düşük frekanslı organik sinüs) dalga yüzeyi
+ // Büyük dalga sağdan gelir; her bir katman ince bantlar halinde sırayla açılarak içindeki metni gösterir.
+ function getWaveSurfaceY(x, layerIdx, p){
+  const surgeIn=easeOutCubic(clamp(p/0.34,0,1));
+  const waveFrontX=(1.24 - surgeIn*1.46)*w;
+
+  // Sağdan gelen büyük dalga zirvesi (büyüklüğü korunur, sonra yumuşak denize oturur)
+  const riseEnv=Math.sin(clamp(p/0.46,0,1)*Math.PI);
+  const calmEnv=easeInOutSine(clamp((p-0.20)/0.38,0,1));
+
+  const safeTopY=getMaxSafeWaveTopLeft();
+  const maxLeftHeight=h - safeTopY;
+
+  // İnce katmanlar: 1. ve 2. katman bantları zarif ve ince tutulur, her katman kendi sırası geldikçe açılır
+  const reveal0=getLayerReveal(0, p);
+  const reveal1=getLayerReveal(1, p);
+  const reveal2=getLayerReveal(2, p);
+
+  const band0=maxLeftHeight*0.26*reveal0;
+  const band1=maxLeftHeight*0.26*reveal1;
+  const band2=maxLeftHeight*0.42*reveal2;
+
+  let calmLeftHeight=0;
+  if(layerIdx===0){
+   calmLeftHeight=band0 + band1 + band2;
+  }else if(layerIdx===1){
+   calmLeftHeight=band1 + band2;
+  }else{
+   calmLeftHeight=band2;
+  }
+
+  // Sağ tarafa doğru yumuşakça yükselen dalga formu
+  const xRatio=clamp(x/Math.max(1,w),0,1);
+  const smoothRightCurve=xRatio*xRatio*(3 - 2*xRatio);
+  const rightLift=smoothRightCurve*h*(0.11 - layerIdx*0.028)*reveal0;
+  const calmHeight=calmLeftHeight + rightLift;
+
+  // Sağdan gelen büyük dalganın yüksekliği (sağ ve orta bölgede görkemli, sol üst yazıyı örtmez)
+  const rightSideMask=clamp((xRatio - 0.30)/0.55, 0, 1);
+  const smoothRightMask=rightSideMask*rightSideMask*(3 - 2*rightSideMask);
+  const peakHeight=calmHeight + h*(0.37 - layerIdx*0.055)*smoothRightMask;
+  const activeHeight=calmHeight + (peakHeight - calmHeight)*riseEnv*(1 - calmEnv*0.64);
+
+  // Yumuşak dalga cephesi geçişi
+  const distBehindFront=x - waveFrontX;
+  const frontWidth=Math.max(210, w*0.30);
+  const frontMask=clamp(0.5 + distBehindFront/frontWidth, 0, 1);
+  const frontSmooth=frontMask*frontMask*(3 - 2*frontMask);
+
+  // Dalga sırtında yumuşak kabarma (geniş Gaussian tepe, keskin sivrilik yok)
+  const crestDist=(x - (waveFrontX + w*0.16))/Math.max(190, w*0.26);
+  const crestBump=Math.exp(-crestDist*crestDist*1.45)*h*(0.24 - layerIdx*0.035)*surgeIn*(1 - calmEnv*0.84);
+
+  // Yumuşak, uzun dalga boylu organik salınımlar (keskin tırtıklar yerine akıcı eğriler)
+  const swellScale=1 - calmEnv*0.52;
+  const n1=Math.sin(x*0.0044 + t*0.95 + layerIdx*0.95);
+  const n2=Math.sin(x*0.0092 - t*0.68 + layerIdx*1.35);
+  const n3=Math.cos(x*0.0026 + t*0.45 - layerIdx*0.55);
+  const mouse=mouseY*h*0.020*Math.sin((x/Math.max(1,w))*Math.PI*1.6 + mouseX*2.4);
+
+  const layerRevealMask=getLayerReveal(layerIdx, p);
+  const waveElevation=((activeHeight + crestBump)*frontSmooth
+   + (n1*(16 + layerIdx*2) + n2*(6 + layerIdx*1.2) + n3*(8))*swellScale*frontSmooth
+   + mouse*frontSmooth) * (layerIdx===0 ? 1 : (0.25 + 0.75*layerRevealMask));
+
+  const rawY=h - Math.max(-28, waveElevation);
+  // Sol yarıda dalganın asla ana metnin üzerine taşmamasını garanti et
+  const leftGuardMask=1 - clamp((xRatio - 0.46)/0.18, 0, 1);
+  const minAllowedY=safeTopY + layerIdx*14;
+  return rawY*(1 - leftGuardMask) + Math.max(rawY, minAllowedY)*leftGuardMask;
+ }
+
+ function detectHoveredWaveLayer(p){
+  if(hoveredCardLayer>=0)return hoveredCardLayer;
+  if(pointerPx<0||pointerPx>w||pointerPy<0||pointerPy>h)return -1;
+  const y0=getWaveSurfaceY(pointerPx, 0, p);
+  const y1=getWaveSurfaceY(pointerPx, 1, p);
+  const y2=getWaveSurfaceY(pointerPx, 2, p);
+  if(pointerPy>=y2 && pointerPy<=h && getLayerReveal(2, p)>0.15)return 2;
+  if(pointerPy>=y1 && pointerPy<y2 && getLayerReveal(1, p)>0.15)return 1;
+  if(pointerPy>=y0 && pointerPy<y1 && getLayerReveal(0, p)>0.15)return 0;
+  return -1;
+ }
+
+ // Noktalar arasında yumuşak eğri (midpoint quadratic spline) çizerek keskin köşeleri tamamen ortadan kaldır
+ function traceSmoothWaveCurve(pts, moveToFirst){
+  if(!pts.length)return;
+  if(moveToFirst)ctx.moveTo(pts[0].x, pts[0].y);
+  else ctx.lineTo(pts[0].x, pts[0].y);
+  for(let i=1;i<pts.length-1;i++){
+   const xc=(pts[i].x + pts[i+1].x)*0.5;
+   const yc=(pts[i].y + pts[i+1].y)*0.5;
+   ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+  }
+  const last=pts[pts.length-1];
+  ctx.lineTo(last.x, last.y);
+ }
+
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  const p=currentP;
+  activeWaveLayer=detectHoveredWaveLayer(p);
+
+  const baseColors=[
+   [108, 152, 168, 0.70], // 1. ince dalga katmanı
+   [82, 128, 146, 0.78], // 2. ince dalga katmanı
+   [58, 96, 118, 0.85]   // 3. ince dalga katmanı
+  ];
+
+  const calmEnv=easeInOutSine(clamp((p-0.20)/0.38,0,1));
+  const softStrokeAlpha=clamp(0.26*(1 - calmEnv*0.45), 0.10, 0.26);
+
+  ctx.lineJoin='round';
+  ctx.lineCap='round';
+
+  const step=Math.max(12, Math.round(w/90));
+
+  for(let j=0;j<3;j++){
+   const reveal=getLayerReveal(j, p);
+   if(reveal<=0.005)continue;
+
+   const isActive=(activeWaveLayer===j);
+   const [r,g,b,a]=baseColors[j];
+
+   const pts=[];
+   for(let x=0;x<=w;x+=step){
+    pts.push({x, y:getWaveSurfaceY(x, j, p)});
+   }
+   if(pts[pts.length-1].x<w){
+    pts.push({x:w, y:getWaveSurfaceY(w, j, p)});
+   }
+
+   ctx.save();
+   ctx.beginPath();
+   traceSmoothWaveCurve(pts, true);
+   ctx.lineTo(w,h);
+   ctx.lineTo(0,h);
+   ctx.closePath();
+
+   const grad=ctx.createLinearGradient(0, Math.min(...pts.map(pt=>pt.y)), 0, h);
+   if(isActive){
+    grad.addColorStop(0, `rgba(${Math.min(255,r+20)}, ${Math.min(255,g+20)}, ${Math.min(255,b+20)}, ${Math.min(1,a+0.06).toFixed(2)})`);
+    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${Math.min(1,a+0.04).toFixed(2)})`);
+   }else{
+    grad.addColorStop(0, `rgba(${Math.min(255,r+8)}, ${Math.min(255,g+8)}, ${Math.min(255,b+8)}, ${a})`);
+    grad.addColorStop(1, `rgba(${Math.max(0,r-8)}, ${Math.max(0,g-8)}, ${Math.max(0,b-8)}, ${Math.min(1,a+0.03).toFixed(2)})`);
+   }
+   ctx.fillStyle=grad;
+   ctx.fill();
+
+   // Çok ince, yumuşak ve yarı saydam dalga sırtı çizgisi (keskin stroke yok)
+   ctx.beginPath();
+   traceSmoothWaveCurve(pts, true);
+   ctx.strokeStyle=isActive
+    ? 'rgba(255, 250, 239, 0.45)'
+    : `rgba(255, 252, 244, ${(softStrokeAlpha*(j===0?1:0.65)).toFixed(3)})`;
+   ctx.lineWidth=isActive ? 1.5 : 1.05;
+   ctx.stroke();
+   ctx.restore();
+  }
+
+  t+=0.013;
+  updateScene();
+  requestAnimationFrame(draw);
+ }
+
+ function updateScene(){
+  const p=getSceneProgress();
+  currentP=p;
+
+  // 1) Sol taraftan gelen ana yazı
+  if(copy){
+   const textP=clamp((p - 0.05)/0.28, 0, 1);
+   const dropVal=ballDropEase(textP);
+   const startOffsetX=-Math.min(w*0.36, 360);
+   const startOffsetY=-22;
+   const targetX=startOffsetX*(1 - easeOutCubic(textP));
+   const targetY=startOffsetY*(1 - dropVal);
+
+   if(lastTargetY===null){
+    bounceY=targetY;
+   }else{
+    const force=(targetY - bounceY)*0.22;
+    bounceVel=(bounceVel + force)*0.72;
+    bounceY+=bounceVel;
+   }
+   lastTargetY=targetY;
+
+   const interactiveX=targetX + mouseX*8;
+   const interactiveY=bounceY + mouseY*6 + (copyHover ? Math.sin(t*4.5)*3 - 2.5 : 0);
+   const squash=clamp(Math.abs(bounceVel)*0.0020,0,0.025);
+   const scaleX=(1+squash).toFixed(4);
+   const scaleY=(1-squash).toFixed(4);
+
+   const textOpacity=textP<=0.01?0:clamp((textP-0.01)*2.4,0,1);
+   copy.style.opacity=textOpacity.toFixed(3);
+   copy.style.transform=`translate3d(${interactiveX.toFixed(2)}px,${interactiveY.toFixed(2)}px,0) scale(${scaleX},${scaleY})`;
+  }
+
+  // 2) Gemi: daha büyük boyutlu ve dalganın üstünde, sadece gövdesinin alt kısmı hafifçe suyun içinde
+  const shipP=clamp((p - 0.02)/0.44, 0, 1);
+  const shipEase=easeInOutSine(shipP);
+  const shipW=ship.offsetWidth||Math.min(w*0.45,530);
+  const shipH=ship.offsetHeight||Math.min(h*0.40,310);
+  const offRight=w + shipW*0.18;
+  const targetShipX=clamp(w*0.54, w - shipW - Math.max(w*0.03, 20), w*0.64);
+  const baseX=offRight + (targetShipX - offRight)*shipEase;
+  const x=baseX + mouseX*18;
+
+  // Gemiyi dalganın içine gömmek yerine yukarı çıkar: sadece alt %14'lük kısmı dalganın içinde kalır
+  const shipCenterX=clamp(x + shipW*0.5, 0, w);
+  const waveYLeft=getWaveSurfaceY(clamp(shipCenterX - shipW*0.24, 0, w), 0, p);
+  const waveYRight=getWaveSurfaceY(clamp(shipCenterX + shipW*0.24, 0, w), 0, p);
+  const waveYMid=(waveYLeft + waveYRight)*0.5;
+  const waveSlopeAngle=Math.atan2(waveYRight - waveYLeft, Math.max(40, shipW*0.48))*(180/Math.PI);
+
+  const baseShipBottom=h*0.85;
+  const targetShipBottom=clamp(waveYMid + shipH*0.14, shipH*0.82, h*0.84);
+  const waveLiftY=(targetShipBottom - baseShipBottom)*0.90;
+
+  const bob=waveLiftY + Math.sin(t*1.4+shipP*5)*5 + mouseY*6;
+  const tilt=clamp(waveSlopeAngle*0.42, -15, 15) + Math.sin(t*.85+mouseX*2)*1.8 + mouseX*2.8;
+
+  const shipOpacity=shipP<=0.01?0:clamp((shipP-0.01)*3.2,0,1);
+  ship.style.opacity=shipOpacity.toFixed(3);
+  ship.style.transform=`translate3d(${x.toFixed(2)}px,${bob.toFixed(2)}px,0) rotate(${tilt.toFixed(2)}deg)`;
+
+  // 3) Dalgalar sırasıyla açıldıkça her katmanın içindeki metin de o katmanla birlikte görünür
+  const itemRanges=[
+   [0.18, 0.38], // 1. katman açılırken 1. metin belirir
+   [0.42, 0.64], // 2. katman açılırken 2. metin belirir
+   [0.66, 0.88]  // 3. katman açılırken 3. metin belirir
+  ];
+  const sampleX=clamp(w*0.24, 90, w*0.42);
+  const yLayer0=getWaveSurfaceY(sampleX, 0, p);
+  const yLayer1=getWaveSurfaceY(sampleX, 1, p);
+  const yLayer2=getWaveSurfaceY(sampleX, 2, p);
+
+  const layerCenters=[
+   (yLayer0 + yLayer1)*0.5,
+   (yLayer1 + yLayer2)*0.5,
+   (yLayer2 + h)*0.5
+  ];
+
+  waveItems.forEach((item,idx)=>{
+   const [startP, endP]=itemRanges[idx]||[0.18,0.38];
+   const raw=clamp((p - startP)/(endP - startP), 0, 1);
+   const eased=easeOutBack(raw);
+   const st=itemStates[idx];
+   st.pulse*=0.86;
+
+   const isHighlighted=(activeWaveLayer===idx);
+   item.classList.toggle('is-wave-active', isHighlighted);
+
+   const slideX=(1 - eased)*(-Math.min(w*0.28, 260)) + (isHighlighted ? 10 : 0);
+   const sc=clamp(0.96 + 0.04*eased + (isHighlighted ? 0.02 : 0) + st.pulse*0.02, 0.92, 1.04);
+   const op=raw<=0.01?0:clamp((raw-0.01)*2.4, 0, 1);
+
+   const centerY=clamp(layerCenters[idx], getMaxSafeWaveTopLeft() + 24, h*0.93);
+   item.style.top=`${centerY.toFixed(1)}px`;
+   item.style.opacity=op.toFixed(3);
+   item.style.transform=`translate3d(${slideX.toFixed(2)}px, -50%, 0) scale(${sc.toFixed(4)})`;
+   item.style.pointerEvents=raw>0.22?'auto':'none';
+  });
+
+
+ }
+
+ waveItems.forEach((item,idx)=>{
+  const st=itemStates[idx];
+  item.addEventListener('pointerenter',()=>{
+   st.hover=1;
+   hoveredCardLayer=idx;
+  });
+  item.addEventListener('pointerleave',()=>{
+   st.hover=0;
+   if(hoveredCardLayer===idx)hoveredCardLayer=-1;
+  });
+  item.addEventListener('click',()=>{
+   const wasExpanded=item.classList.contains('is-expanded');
+   waveItems.forEach(c=>c.classList.remove('is-expanded'));
+   if(!wasExpanded)item.classList.add('is-expanded');
+   st.pulse=1;
+  });
+ });
+
+ if(copy){
+  copy.addEventListener('pointerenter',()=>{
+   copyHover=true;
+   bounceVel=-8;
+  });
+  copy.addEventListener('pointerleave',()=>{
+   copyHover=false;
+  });
+  copy.addEventListener('click',()=>{
+   bounceVel=-14;
+  });
+ }
+
+ sticky.addEventListener('pointermove',e=>{
+  const r=sticky.getBoundingClientRect();
+  pointerPx=e.clientX-r.left;
+  pointerPy=e.clientY-r.top;
+  mouseX=clamp(pointerPx/r.width-.5,-.5,.5);
+  mouseY=clamp(pointerPy/r.height-.5,-.5,.5);
+  sticky.style.setProperty('--mx',(mouseX*2).toFixed(3));
+  sticky.style.setProperty('--my',(mouseY*2).toFixed(3));
+  if(memoryGlow){
+   memoryGlow.style.setProperty('--gx',`${pointerPx.toFixed(1)}px`);
+   memoryGlow.style.setProperty('--gy',`${pointerPy.toFixed(1)}px`);
+  }
+ });
+ sticky.addEventListener('pointerleave',()=>{
+  pointerPx=-9999;
+  pointerPy=-9999;
+  mouseX=0;mouseY=0;
+  sticky.style.setProperty('--mx','0');
+  sticky.style.setProperty('--my','0');
+ });
+ window.addEventListener('scroll',updateScene,{passive:true});
+ window.addEventListener('resize',()=>{resize();updateScene();});
+ ship.addEventListener('load',updateScene);
+ resize();
+ draw();
+})();
+</script>
+
+
+
+
+
+<script>
+/* 5. SAYFA — kapı tokmağı, kapının kaybolması ve metnin kaydırmayla görünmesi */
+(()=>{
+ const track=document.getElementById('doorTrack'),closed=document.getElementById('doorClosed'),portal=document.getElementById('doorPortal'),hand=document.getElementById('doorHand'),knocker=document.querySelector('#doorKnocker .knocker-swing'),knockerWrap=document.getElementById('doorKnocker'),glow=document.getElementById('doorInteriorGlow'),hint=document.getElementById('doorScrollHint'),content=document.getElementById('doorContent');
+ if(!track||!closed||!portal||!hand||!knocker||!content)return;
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const ease=(a,b,v)=>{const x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+ let raf=0;
+ function render(){
+  raf=0;
+  const rect=track.getBoundingClientRect(),maxScroll=Math.max(1,track.offsetHeight-window.innerHeight),p=clamp(-rect.top/maxScroll);
+  // İlk bölüm: kapı tokmağı kaydırma ile ritmik biçimde çalınır.
+  const knockPhase=clamp(p/.24),knockAmount=(1-ease(.17,.26,p))*Math.sin(knockPhase*Math.PI*9)*25;
+  knocker.style.transform=`rotate(${knockAmount.toFixed(2)}deg)`;
+  knockerWrap.style.opacity=(1-ease(.20,.27,p)).toFixed(3);
+  // Kapı açılırken kanat döner; açılma tamamlanınca tamamen yok olur.
+  const opening=ease(.20,.43,p);
+  closed.style.transform=`translate(-50%,-50%) rotateY(${-opening*82}deg)`;
+  closed.style.opacity=(1-ease(.37,.47,p)).toFixed(3);
+  closed.style.visibility=p>=.49?'hidden':'visible';
+  // Kapı eşiğinin ardındaki alan büyür; el ölçeği sabit kalır.
+  portal.style.opacity=opening.toFixed(3);
+  const enter=ease(.43,.78,p),portalScale=.84+enter*4.15;
+  portal.style.transform=`translate(-50%,-50%) scale(${portalScale.toFixed(4)})`;
+  glow.style.opacity=(opening*(.2+.5*enter)).toFixed(3);
+  const handShift=window.innerWidth<700?14:29;
+  hand.style.transform=`translate(calc(-50% + ${(enter*handShift).toFixed(2)}vw),calc(-30% + ${(enter*1.5).toFixed(2)}vh))`;
+  hand.style.opacity='1';
+  // İçeri girildikten sonra dört metin bölümü sırayla opaklaşarak görünür.
+  const textProgress=ease(.70,.99,p);
+  content.style.opacity=textProgress.toFixed(3);
+  ['doorText1','doorText2','doorText3','doorText4'].forEach((id,i)=>{
+   const el=document.getElementById(id);
+   const start=.70+i*.055,end=.88+i*.035;
+   el.style.opacity=ease(start,end,p).toFixed(3);
+   el.style.transform=`translateY(${((1-ease(start,end,p))*12).toFixed(2)}px)`;
+  });
+  hint.style.opacity=(1-ease(.08,.17,p)).toFixed(3);
+  hint.textContent=p<.18?'Kaydırarak kapıyı çal':p<.44?'Kapı açılıyor':p<.70?'İçeri doğru ilerle':'Hikâyeyi keşfet';
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(render)}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);render();
+})();
+</script>
+
+
+<script>
+/* 6. SAYFA — tam ekran görsel üzerinde interaktif ışık, dalga ve malzeme parçacıkları */
+(()=>{
+ const sticky=document.getElementById('communitySticky');
+ const sceneCard=document.getElementById('communitySceneCard');
+ const canvas=document.getElementById('communityCanvas');
+ const hotspots=Array.from(document.querySelectorAll('#communityHotspots .community-hotspot'));
+ if(!sticky||!canvas)return;
+
+ const ctx=canvas.getContext('2d',{alpha:true});
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ const spriteNames=[
+  'pomegranate','apricot-half','raisin-purple','walnut-kernel',
+  'hazelnut','almond','chickpea','bean','fig-cut','grain-single'
+ ];
+ const sprites=[];
+ spriteNames.forEach(name=>{
+  const img=new Image();
+  img.src=`assets/${name}.png`;
+  sprites.push(img);
+ });
+
+ let width=0, height=0, dpr=1;
+ let pointerX=0.5, pointerY=0.5, hasPointer=false;
+ let smoothX=0.5, smoothY=0.5;
+ let zoomed=false;
+ let lastTrailTime=0;
+ let rafId=null;
+
+ const ripples=[];
+ const particles=[];
+ const ambientEmbers=[];
+
+ function resizeCanvas(){
+  const r=sticky.getBoundingClientRect();
+  width=Math.max(1, r.width);
+  height=Math.max(1, r.height);
+  dpr=Math.min(2, window.devicePixelRatio||1);
+  canvas.width=Math.round(width*dpr);
+  canvas.height=Math.round(height*dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  if(ambientEmbers.length===0){
+   for(let i=0;i<24;i++){
+    ambientEmbers.push({
+     x:Math.random(),
+     y:Math.random(),
+     r:1.5+Math.random()*2.8,
+     speedY:0.00012+Math.random()*0.0002,
+     drift:Math.random()*Math.PI*2,
+     phase:Math.random()*Math.PI*2,
+     hue:i%3===0?'255, 224, 156':(i%3===1?'245, 168, 86':'236, 128, 138')
+    });
+   }
+  }
+ }
+
+ function spawnRipple(px, py, strength=1){
+  if(reduceMotion)return;
+  ripples.push({
+   x:px,
+   y:py,
+   radius:8,
+   maxRadius:(95+Math.random()*90)*strength,
+   alpha:0.65*strength,
+   lineWidth:2.4*strength
+  });
+  if(ripples.length>36)ripples.shift();
+ }
+
+ function spawnParticles(px, py, count=12, spread=1.0){
+  if(reduceMotion)return;
+  const readySprites=sprites.filter(s=>s.complete&&s.naturalWidth>0);
+  for(let i=0;i<count;i++){
+   const angle=(Math.PI*2*i)/Math.max(1,count) + (Math.random()-0.5)*0.5;
+   const speed=(1.4+Math.random()*4.2)*spread;
+   const useSprite=readySprites.length>0 && Math.random()<0.62;
+   particles.push({
+    x:px + (Math.random()-0.5)*14,
+    y:py + (Math.random()-0.5)*14,
+    vx:Math.cos(angle)*speed,
+    vy:Math.sin(angle)*speed - 1.4*spread,
+    gravity:0.095,
+    size:useSprite ? (16+Math.random()*16)*spread : (3+Math.random()*4.5),
+    rot:Math.random()*Math.PI*2,
+    vRot:(Math.random()-0.5)*0.14,
+    alpha:1,
+    decay:0.014+Math.random()*0.012,
+    sprite:useSprite ? readySprites[Math.floor(Math.random()*readySprites.length)] : null,
+    color:Math.random()<0.5?'rgba(255, 228, 168, 0.92)':'rgba(232, 124, 92, 0.88)'
+   });
+  }
+  if(particles.length>140)particles.splice(0, particles.length-140);
+ }
+
+ function drawScene(now){
+  rafId=null;
+  smoothX += (pointerX - smoothX)*0.12;
+  smoothY += (pointerY - smoothY)*0.12;
+
+  ctx.clearRect(0, 0, width, height);
+
+  // Yumuşak sıcak ışık halesi (imleç veya odak noktası etrafında)
+  const gx=(hasPointer ? smoothX : 0.5 + Math.sin(now*0.0007)*0.08)*width;
+  const gy=(hasPointer ? smoothY : 0.52 + Math.cos(now*0.0006)*0.06)*height;
+  const spotGrad=ctx.createRadialGradient(gx, gy, 12, gx, gy, Math.max(width, height)*0.34);
+  spotGrad.addColorStop(0, 'rgba(255, 246, 222, 0.24)');
+  spotGrad.addColorStop(0.45, 'rgba(244, 178, 92, 0.08)');
+  spotGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle=spotGrad;
+  ctx.fillRect(0, 0, width, height);
+
+  // Ortamdaki hafif ışıltı tozları
+  if(!reduceMotion){
+   for(let i=0;i<ambientEmbers.length;i++){
+    const em=ambientEmbers[i];
+    em.y -= em.speedY*16;
+    if(em.y < -0.05) em.y = 1.05;
+    const ex=(em.x + Math.sin(now*0.0008 + em.drift)*0.025)*width;
+    const ey=em.y*height;
+    const pulseAlpha=0.22 + 0.22*Math.sin(now*0.0025 + em.phase);
+    ctx.beginPath();
+    ctx.arc(ex, ey, em.r, 0, Math.PI*2);
+    ctx.fillStyle=`rgba(${em.hue}, ${pulseAlpha.toFixed(3)})`;
+    ctx.fill();
+   }
+  }
+
+  // Dalga halkaları
+  for(let i=ripples.length-1;i>=0;i--){
+   const rp=ripples[i];
+   rp.radius += 2.3;
+   rp.alpha *= 0.962;
+   if(rp.alpha < 0.015 || rp.radius >= rp.maxRadius){
+    ripples.splice(i, 1);
+    continue;
+   }
+   ctx.save();
+   ctx.beginPath();
+   ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI*2);
+   ctx.strokeStyle=`rgba(255, 240, 198, ${rp.alpha.toFixed(3)})`;
+   ctx.lineWidth=rp.lineWidth;
+   ctx.stroke();
+   ctx.restore();
+  }
+
+  // Parçacıklar ve aşure malzemeleri
+  for(let i=particles.length-1;i>=0;i--){
+   const pt=particles[i];
+   pt.x += pt.vx;
+   pt.y += pt.vy;
+   pt.vy += pt.gravity;
+   pt.vx *= 0.988;
+   pt.rot += pt.vRot;
+   pt.alpha -= pt.decay;
+   if(pt.alpha <= 0.02 || pt.y > height + 80){
+    particles.splice(i, 1);
+    continue;
+   }
+   ctx.save();
+   ctx.globalAlpha=Math.max(0, Math.min(1, pt.alpha));
+   ctx.translate(pt.x, pt.y);
+   ctx.rotate(pt.rot);
+   if(pt.sprite){
+    ctx.shadowColor='rgba(43, 20, 6, 0.25)';
+    ctx.shadowBlur=6;
+    ctx.drawImage(pt.sprite, -pt.size*0.5, -pt.size*0.5, pt.size, pt.size);
+   }else{
+    ctx.beginPath();
+    ctx.arc(0, 0, pt.size, 0, Math.PI*2);
+    ctx.fillStyle=pt.color;
+    ctx.fill();
+   }
+   ctx.restore();
+  }
+
+  const shouldKeepAnimating=!reduceMotion && (ripples.length>0 || particles.length>0 || ambientEmbers.length>0 || Math.abs(pointerX-smoothX)>0.001 || Math.abs(pointerY-smoothY)>0.001);
+  if(shouldKeepAnimating && !rafId){
+   rafId=requestAnimationFrame(drawScene);
+  }
+ }
+
+ function scheduleFrame(){
+  if(!rafId){
+   rafId=requestAnimationFrame(drawScene);
+  }
+ }
+
+ sticky.addEventListener('pointermove', e=>{
+  const r=sticky.getBoundingClientRect();
+  const px=e.clientX - r.left;
+  const py=e.clientY - r.top;
+  pointerX=Math.max(0, Math.min(1, px/Math.max(1, r.width)));
+  pointerY=Math.max(0, Math.min(1, py/Math.max(1, r.height)));
+  hasPointer=true;
+
+  const now=performance.now();
+  if(now - lastTrailTime > 95){
+   lastTrailTime=now;
+   spawnRipple(px, py, 0.55);
+   if(Math.random()<0.45){
+    spawnParticles(px, py, 2, 0.55);
+   }
+  }
+  scheduleFrame();
+ });
+
+ sticky.addEventListener('pointerleave', ()=>{
+  hasPointer=false;
+  pointerX=0.5;
+  pointerY=0.5;
+  scheduleFrame();
+ });
+
+ sticky.addEventListener('click', e=>{
+  if(e.target.closest('.community-hotspot'))return;
+  const r=sticky.getBoundingClientRect();
+  const px=e.clientX - r.left;
+  const py=e.clientY - r.top;
+  pointerX=Math.max(0, Math.min(1, px/Math.max(1, r.width)));
+  pointerY=Math.max(0, Math.min(1, py/Math.max(1, r.height)));
+  hasPointer=true;
+  spawnRipple(px, py, 1.35);
+  spawnParticles(px, py, 14, 1.05);
+  scheduleFrame();
+ });
+
+ sticky.addEventListener('dblclick', e=>{
+  if(e.target.closest('.community-hotspot'))return;
+  zoomed=!zoomed;
+  sticky.classList.toggle('is-zoomed', zoomed);
+  const r=sticky.getBoundingClientRect();
+  spawnRipple(e.clientX - r.left, e.clientY - r.top, 1.6);
+  spawnParticles(e.clientX - r.left, e.clientY - r.top, 18, 1.25);
+  scheduleFrame();
+ });
+
+ hotspots.forEach(btn=>{
+  btn.addEventListener('click', e=>{
+   e.stopPropagation();
+   const hx=parseFloat(btn.dataset.hx||'0.5');
+   const hy=parseFloat(btn.dataset.hy||'0.5');
+   const px=hx*width;
+   const py=hy*height;
+   pointerX=hx;
+   pointerY=hy;
+   hasPointer=true;
+   hotspots.forEach(h=>h.classList.remove('is-active'));
+   btn.classList.add('is-active');
+   setTimeout(()=>btn.classList.remove('is-active'), 700);
+   spawnRipple(px, py, 1.5);
+   spawnParticles(px, py, 16, 1.15);
+   scheduleFrame();
+  });
+ });
+
+ window.addEventListener('resize', ()=>{
+  resizeCanvas();
+  scheduleFrame();
+ });
+
+ resizeCanvas();
+ scheduleFrame();
+})();
+</script>
+
+<div id="ponponSectionTransition" aria-hidden="true"></div>
+<script>
+
+/* ==================== SAYFALAR ARASI SMOOTH GEÇİŞ ==================== */
+(()=>{
+ const curtain=document.getElementById('ponponSectionTransition');
+ if(!curtain||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+ const sectionEls=[
+  document.getElementById('heroTrack'),
+  document.getElementById('chapter'),
+  document.getElementById('equipe'),
+  document.getElementById('memory'),
+  document.getElementById('doorTrack'),
+  document.getElementById('communityTrack')
+ ].filter(Boolean);
+
+ if(sectionEls.length<2)return;
+
+ let activeSectionIdx=0;
+ let lastY=window.scrollY||0;
+ let pulse=0;
+ let targetPulse=0;
+ let rafId=null;
+
+ function detectCurrentSection(){
+  const probeY=(window.scrollY||0)+window.innerHeight*0.42;
+  let idx=0;
+  for(let i=0;i<sectionEls.length;i++){
+   const top=sectionEls[i].offsetTop;
+   if(probeY>=top)idx=i;
+  }
+  return idx;
+ }
+
+ function renderCurtain(){
+  pulse+=(targetPulse-pulse)*0.16;
+  targetPulse*=0.86;
+  if(Math.abs(targetPulse)<0.004)targetPulse=0;
+
+  if(pulse>0.005){
+   const p=Math.min(1,pulse);
+   const band=Math.min(28, p*24);
+   const topInset=Math.max(0, 100 - band*3.4);
+   const bottomInset=Math.max(0, 100 - band*3.4);
+   const radius=Math.max(0, (1-p)*48);
+   curtain.style.opacity=(Math.min(0.42, p*0.42)).toFixed(3);
+   curtain.style.transform=`translate3d(0, ${((1-p)*14).toFixed(1)}px, 0)`;
+   curtain.style.clipPath=`inset(${topInset.toFixed(1)}% 0% ${bottomInset.toFixed(1)}% 0% round ${radius.toFixed(0)}px)`;
+  }else{
+   pulse=0;
+   curtain.style.opacity='0';
+   curtain.style.clipPath='inset(100% 0% 0% 0% round 48px)';
+  }
+
+  if(pulse>0.005||targetPulse>0.005){
+   rafId=requestAnimationFrame(renderCurtain);
+  }else{
+   rafId=null;
+  }
+ }
+
+ function triggerSectionSweep(dir){
+  const velocityBoost=Math.min(1.25, 0.72 + Math.abs(dir)*0.18);
+  targetPulse=Math.max(targetPulse, velocityBoost);
+  if(!rafId)rafId=requestAnimationFrame(renderCurtain);
+ }
+
+ window.addEventListener('scroll',()=>{
+  const curY=window.scrollY||0;
+  const deltaY=curY-lastY;
+  lastY=curY;
+  const nextIdx=detectCurrentSection();
+  if(nextIdx!==activeSectionIdx){
+   const stepDir=nextIdx>activeSectionIdx?1:-1;
+   activeSectionIdx=nextIdx;
+   if(Math.abs(deltaY)>2){
+    triggerSectionSweep(stepDir*(1+Math.min(1.5,Math.abs(deltaY)/350)));
+   }
+  }
+ },{passive:true});
+})();
+
+</script>
+<script>
+/* ==================== 6. SAYFA: YANLARDAN GELEN KARTLAR & ÜÇ KÂSE ETKİLEŞİMİ ==================== */
+(()=>{
+ const revealEls=document.querySelectorAll('.cultures-reveal');
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((entries)=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add('is-visible');
+    }
+   });
+  },{threshold:0.16, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(el=>io.observe(el));
+ }else{
+  revealEls.forEach(el=>el.classList.add('is-visible'));
+ }
+
+ const bowlData={
+  asure:{
+   ingredients:'Buğday, nohut, fasulye, kuru meyveler, kuruyemişler ve nar. Kullanılan malzemeler yöreye ve aile tarifine göre değişebilir.',
+   time:'Muharrem ayı; evlerde, dergâhlarda ve kamusal alanlarda farklı ölçeklerde paylaşım.',
+   meaning:'Topluluklara göre bereket, şükür, Kerbela hafızası, paylaşım ve birliktelik.'
+  },
+  anusabur:{
+   ingredients:'Buğday veya arpa; kuru üzüm, kayısı, ceviz, badem ve tarçın gibi malzemeler.',
+   time:'Ermeni topluluklarında özellikle Noel ve yılbaşı döneminde, aile ve bayram sofralarında.',
+   meaning:'Yeni yıl, bereket, iyi dilekler ve bir araya gelme. Aşureyle malzeme benzerliği taşısa da kendine özgü Ermeni kültürel bağlamına sahiptir.'
+  },
+  egypt:{
+   ingredients:'Buğday, süt ve şeker; tarifine göre tarçın ve kuruyemişlerle hazırlanabilir.',
+   time:'Mısır’da Muharrem ayının onuncu günü olan Aşura çevresinde.',
+   meaning:'Tatlı olarak hazırlanıp aile ve çevreyle paylaşılır. Tarif ve uygulamalar ailelere göre değişebilir.'
+  },
+  sephardic:{
+   ingredients:'Buğday, kuru üzüm ve diğer kuru meyveler; ceviz, badem gibi kuruyemişler.',
+   time:'Bazı Sefarad topluluklarında Tu Bişvat döneminde; yerel geleneklere göre farklı aile kutlamalarında da.',
+   meaning:'Bereket, doğa ve paylaşım temalarıyla ilişkilendirilir. Ashure / Trigo Koço adı ve tarifi topluluğa göre değişebilir.'
+  },
+  greek:{
+   ingredients:'Haşlanmış buğday; ceviz, kuru üzüm, nar, susam ve şeker gibi malzemelerle süslenebilir.',
+   time:'Yunan Ortodoks geleneğinde anma törenlerinde ve Ruhlar Cumartesileri gibi özel günlerde.',
+   meaning:'Buğdayın yeniden filizlenmesi, ölümden sonra diriliş ve yeniden yaşam umudunu simgeler.'
+  },
+  georgia:{
+   ingredients:'Temelinde haşlanmış buğday bulunur; yöresel tariflerde ceviz, kuru üzüm veya başka eşlikçiler kullanılabilir.',
+   time:'Gürcü Ortodoks geleneğinde anma ve dini törenlerle ilişkilendirilen uygulamalarda.',
+   meaning:'Buğday temelli yiyecek, anma ve topluluk hafızasıyla ilişkilendirilir. Korkoti / Tsandili adları ve tarifleri bölgeye göre farklılaşabilir.'
+  },
+  iran:{
+   ingredients:'Pirinç, şeker, safran ve gül suyu; badem ve tarçınla süslenebilir.',
+   time:'İran’da özellikle Muharrem dönemindeki adak ve nazri dağıtımlarında.',
+   meaning:'Adak, dini bağlılık, Kerbela’yı anma ve yiyecek paylaşımıyla ilişkilendirilebilir. Aşureyle aynı yemek değil, farklı bir ritüel tatlısıdır.'
+  },
+  balkans:{
+   ingredients:'Haşlanmış buğday, ceviz ve şeker; bazı tariflerde kuru üzüm veya pudra şekeri de kullanılır.',
+   time:'Sırp, Bulgar ve diğer Balkan Ortodoks topluluklarında cenaze ve anma törenlerinde; uygulama bölgeye göre değişir.',
+   meaning:'Ölen kişileri anma ve Hristiyan diriliş inancıyla ilişkilendirilir. Koljivo / Koliva adları farklı bölgelerde kullanılır.'
+  }
+ };
+ const btns=[...document.querySelectorAll('.bowl-btn')];
+ const elIng=document.getElementById('bowlDetailIngredients');
+ const elTime=document.getElementById('bowlDetailTime');
+ const elMean=document.getElementById('bowlDetailMeaning');
+ const prevBtn=document.getElementById('bowlsPrev');
+ const nextBtn=document.getElementById('bowlsNext');
+ const pageStatus=document.getElementById('bowlsPageStatus');
+ const pageSize=3;
+ const pageCount=Math.ceil(btns.length/pageSize);
+ let currentPage=0;
+
+ function selectBowl(btn){
+  const data=bowlData[btn.dataset.bowl];
+  if(!data)return;
+  btns.forEach(b=>{b.classList.remove('is-selected');b.setAttribute('aria-selected','false');});
+  btn.classList.add('is-selected');
+  btn.setAttribute('aria-selected','true');
+  if(elIng)elIng.textContent=data.ingredients;
+  if(elTime)elTime.textContent=data.time;
+  if(elMean)elMean.textContent=data.meaning;
+ }
+
+ function showBowlPage(page, selectFirst=true){
+  currentPage=Math.max(0,Math.min(pageCount-1,page));
+  btns.forEach((btn,index)=>{
+   const visible=Math.floor(index/pageSize)===currentPage;
+   btn.hidden=!visible;
+   btn.setAttribute('aria-hidden',String(!visible));
+   if(!visible)btn.setAttribute('tabindex','-1');
+   else btn.removeAttribute('tabindex');
+  });
+  if(prevBtn)prevBtn.disabled=currentPage===0;
+  if(nextBtn)nextBtn.disabled=currentPage===pageCount-1;
+  if(pageStatus)pageStatus.textContent=(currentPage+1)+' / '+pageCount;
+  if(selectFirst){
+   const firstVisible=btns.find((btn,index)=>Math.floor(index/pageSize)===currentPage);
+   if(firstVisible)selectBowl(firstVisible);
+  }
+ }
+
+ btns.forEach(btn=>btn.addEventListener('click',()=>selectBowl(btn)));
+ if(prevBtn)prevBtn.addEventListener('click',()=>showBowlPage(currentPage-1));
+ if(nextBtn)nextBtn.addEventListener('click',()=>showBowlPage(currentPage+1));
+ showBowlPage(0,false);
+ const initiallySelected=btns.find(btn=>btn.classList.contains('is-selected'))||btns[0];
+ if(initiallySelected)selectBowl(initiallySelected);
+})();
+</script>
+
+<script>
+/* ==================== SON SAYFA: YATAY KAYDIRMA & ORTADA AKTİF KÂSE ==================== */
+(()=>{
+  const grid = document.getElementById('bowlsGrid');
+  if (!grid) return;
+  const items = Array.from(grid.querySelectorAll('.bowl-btn'));
+  items.forEach(btn => {
+    btn.hidden = false;
+    btn.removeAttribute('hidden');
+    btn.setAttribute('aria-hidden', 'false');
+    btn.removeAttribute('tabindex');
+  });
+
+  function updateCenteredBowl() {
+    const center = grid.scrollLeft + grid.offsetWidth / 2;
+    let closest = items[0];
+    let minDist = Infinity;
+    items.forEach(btn => {
+      const btnCenter = btn.offsetLeft + btn.offsetWidth / 2;
+      const dist = Math.abs(center - btnCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = btn;
+      }
+    });
+    if (closest && !closest.classList.contains('is-selected')) {
+      closest.click();
+    }
+  }
+
+  let scrollTimer;
+  grid.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(updateCenteredBowl, 70);
+  }, { passive: true });
+
+  function centerBowlHorizontally(btn, smooth) {
+    if (!btn) return;
+    const targetLeft = btn.offsetLeft - (grid.offsetWidth / 2) + (btn.offsetWidth / 2);
+    if (smooth) {
+      grid.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    } else {
+      grid.scrollLeft = targetLeft;
+    }
+  }
+
+  items.forEach(btn => {
+    btn.addEventListener('click', () => {
+      centerBowlHorizontally(btn, true);
+    });
+  });
+
+  grid.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      grid.scrollLeft += e.deltaY * 1.15;
+    }
+  }, { passive: false });
+
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.addEventListener('load', () => {
+    const first = items.find(b => b.classList.contains('is-selected')) || items[0];
+    if (first) centerBowlHorizontally(first, false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  });
+})();
+</script>
+
+<script>
+/* ==================== 04 — KAZANDAN KÂSEYE YATAY KRONOLOJİ ==================== */
+(()=>{
+  const scroller = document.getElementById('kkHScroll');
+  if(!scroller) return;
+  const navBtns = Array.from(document.querySelectorAll('.kk-nav button'));
+  const panels = Array.from(scroller.querySelectorAll('.kk-panel'));
+
+  const closeAllExcept = (keepPanel) => {
+    panels.forEach(p => {
+      const open = p === keepPanel;
+      p.classList.toggle('is-open', open);
+      const btn = p.querySelector('.kk-node');
+      if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  };
+
+  // Click on image node toggles its text card
+  panels.forEach(panel => {
+    const nodeBtn = panel.querySelector('.kk-node');
+    if(!nodeBtn) return;
+    nodeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!scroller.classList.contains('is-all-revealed')) return;
+      const willOpen = !panel.classList.contains('is-open');
+      closeAllExcept(willOpen ? panel : null);
+      if(willOpen){
+        navBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-kk-target') === panel.id));
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+  });
+
+  // Top nav pills scroll to node and open its text card
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-kk-target');
+      const target = document.getElementById(targetId);
+      if(target){
+        closeAllExcept(target);
+        navBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+  });
+
+  // Close open card when clicking empty area inside the section
+  scroller.addEventListener('click', (e) => {
+    if(!e.target.closest('.kk-panel')){
+      closeAllExcept(null);
+    }
+  });
+
+  // Mouse wheel horizontal scrolling when hovering the horizontal track
+  scroller.addEventListener('wheel', (e) => {
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+      const atStart = scroller.scrollLeft <= 0 && e.deltaY < 0;
+      const atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2 && e.deltaY > 0;
+      if(!atStart && !atEnd){
+        e.preventDefault();
+        scroller.scrollLeft += e.deltaY * 1.1;
+      }
+    }
+  }, { passive: false });
+})();
+</script>
+
+<script>
+/* ==================== 8. SAYFA ALT MEYVELER ETKİLEŞİMİ ==================== */
+(function(){
+  const fruits = document.querySelectorAll('#kazandanKaseyeSection .kk-fruit-interactive');
+  fruits.forEach((img, idx) => {
+    img.addEventListener('click', () => {
+      img.classList.remove('kk-pop');
+      void img.offsetWidth;
+      img.classList.add('kk-pop');
+    });
+  });
+})();
+</script>
+
+<script>
+(function() {
+  const spacer = document.getElementById('kkScrollSpacer');
+  const hscroll = document.getElementById('kkHScroll');
+  const progressBar = document.getElementById('kkProgressBar');
+  if (!spacer || !hscroll) return;
+
+  const panels = Array.from(hscroll.querySelectorAll('.kk-panel'));
+  const navBtns = Array.from(document.querySelectorAll('.kk-nav button[data-kk-target]'));
+  const total = panels.length;
+
+  function setStep(activeCount, currentIdx) {
+    const allRevealed = activeCount >= total;
+    hscroll.classList.toggle('is-all-revealed', allRevealed);
+    panels.forEach((p, idx) => {
+      if (idx < activeCount) {
+        p.classList.add('is-revealed');
+      } else {
+        p.classList.remove('is-revealed');
+        p.classList.remove('is-open');
+      }
+      if (!allRevealed) {
+        p.classList.remove('is-open');
+      }
+      if (idx === currentIdx) {
+        p.classList.add('is-current');
+      } else {
+        p.classList.remove('is-current');
+      }
+    });
+    navBtns.forEach((btn, idx) => {
+      btn.classList.toggle('is-active', idx === currentIdx);
+    });
+    if (progressBar) {
+      const pct = total > 1 ? Math.min(100, Math.max(0, (currentIdx / (total - 1)) * 100)) : 100;
+      progressBar.style.width = pct + '%';
+    }
+    // Horizontally keep current panel in view if overflowing
+    const cur = panels[currentIdx];
+    if (cur && hscroll.scrollWidth > hscroll.clientWidth) {
+      const targetLeft = cur.offsetLeft - (hscroll.clientWidth - cur.offsetWidth) / 2;
+      hscroll.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  }
+
+  function updateOnScroll() {
+    const rect = spacer.getBoundingClientRect();
+    const scrollable = Math.max(1, spacer.offsetHeight - window.innerHeight);
+    const scrolled = -rect.top;
+    if (scrolled < 0) {
+      // Approaching page 8: show opening step cleanly
+      setStep(1, 0);
+      if (progressBar) progressBar.style.width = '0%';
+      return;
+    }
+    const progress = Math.min(1, Math.max(0, scrolled / scrollable));
+    // Reveal 1..total sequentially across scroll progress
+    const stepIdx = Math.min(total - 1, Math.floor(progress * total));
+    const revealedCount = stepIdx + 1;
+    setStep(revealedCount, stepIdx);
+    if (progressBar) {
+      progressBar.style.width = (progress * 100).toFixed(1) + '%';
+    }
+  }
+
+  navBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const scrollable = Math.max(1, spacer.offsetHeight - window.innerHeight);
+      const targetProgress = total > 1 ? idx / (total - 1) : 0;
+      const spacerTop = spacer.getBoundingClientRect().top + window.scrollY;
+      const targetY = spacerTop + targetProgress * scrollable;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      setStep(idx + 1, idx);
+    });
+  });
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  window.addEventListener('resize', updateOnScroll);
+  // Initialize with first step visible
+  updateOnScroll();
+})();
+</script>
+
+
+<script>
+/* ==================== 9. SAYFA: HARİTA MOUSE PARALLAX ==================== */
+(()=>{
+ const section = document.getElementById('paylasmaninRitueliSection');
+ if (!section) return;
+ const mapImg = section.querySelector('.ritual-map-img');
+ if (!mapImg) return;
+ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (reduceMotion) return;
+
+ let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+ let rafId = null;
+ const strength = 22; // px hareket miktarı
+
+ function animate(){
+  currentX += (targetX - currentX) * 0.08;
+  currentY += (targetY - currentY) * 0.08;
+  mapImg.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(1.02)`;
+  if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+   rafId = requestAnimationFrame(animate);
+  } else {
+   rafId = null;
+  }
+ }
+
+ section.addEventListener('mousemove', (e) => {
+  const rect = section.getBoundingClientRect();
+  const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1..1
+  const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;  // -1..1
+  targetX = -nx * strength;
+  targetY = -ny * strength;
+  if (!rafId) rafId = requestAnimationFrame(animate);
+ });
+
+ section.addEventListener('mouseleave', () => {
+  targetX = 0;
+  targetY = 0;
+  if (!rafId) rafId = requestAnimationFrame(animate);
+ });
+})();
+</script>
+
+<script>
+/* ==================== 9. SAYFA: KAYDIRDIKÇA SIRAYLA GÖRÜNME ==================== */
+(()=>{
+ const spacer = document.getElementById('ritualScrollSpacer');
+ const section = document.getElementById('paylasmaninRitueliSection');
+ if (!spacer || !section) return;
+
+ const pinDergah = section.querySelector('.ritual-pin--dergah');
+ const pinEv = section.querySelector('.ritual-pin--ev');
+ const pinKamusal = section.querySelector('.ritual-pin--kamusal');
+ const pins = [pinDergah, pinEv, pinKamusal].filter(Boolean);
+ const dots = section.querySelectorAll('.ritual-scroll-dot');
+ const hintText = document.getElementById('ritualScrollHintText');
+ const hint = document.getElementById('ritualScrollHint');
+
+ function updateRitualReveal(){
+  const rect = spacer.getBoundingClientRect();
+  const scrollable = Math.max(1, spacer.offsetHeight - window.innerHeight);
+  const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+  // Thresholds:
+  // 0.00 - 0.12: harita
+  // >= 0.12: Dergâh
+  // >= 0.42: Ev
+  // >= 0.72: Kamusal Alan
+  const states = [
+   progress >= 0.12,
+   progress >= 0.42,
+   progress >= 0.72
+  ];
+
+  pins.forEach((pin, i) => {
+   pin.classList.toggle('is-revealed', states[i]);
+  });
+
+  dots.forEach((dot, i) => {
+   dot.classList.toggle('is-active', states[i]);
+  });
+
+  const revealedCount = states.filter(Boolean).length;
+  if (hintText && hint) {
+   if (revealedCount === 0) {
+    hintText.textContent = 'Kaydır: 1/3 Dergâh';
+    hint.style.opacity = '1';
+   } else if (revealedCount === 1) {
+    hintText.textContent = 'Kaydır: 2/3 Ev';
+    hint.style.opacity = '1';
+   } else if (revealedCount === 2) {
+    hintText.textContent = 'Kaydır: 3/3 Kamusal Alan';
+    hint.style.opacity = '1';
+   } else {
+    hintText.textContent = 'Üzerine gelerek keşfet';
+    hint.style.opacity = '0.85';
+   }
+  }
+ }
+
+ window.addEventListener('scroll', updateRitualReveal, { passive: true });
+ window.addEventListener('resize', updateRitualReveal);
+ updateRitualReveal();
+})();
+</script>
+
+<!-- 10. SAYFA: 06 · BİR KÂSEDE BULUŞAN ANLAMLAR -->
+<section class="final-track" id="sonBolumTrack" aria-label="06 · Bir Kâsede Buluşan Anlamlar">
+  <div class="final-sticky">
+    <div class="final-stage" id="finalStage">
+      <img class="final-steam" id="finalSteam" src="assets/duman-2.png" alt="" aria-hidden="true">
+
+      <!-- Kaşık (z-index 5: gövdenin arkasında, ağzın içinde) -->
+      <img class="final-spoon-img" id="finalSpoon" src="assets/kazan-kasik-son-sayfa.png" alt="Tahta kaşık">
+
+      <!-- Kazan (arka iç kısım) -->
+      <img class="final-pot-img" src="assets/kazan-son-sayfa.png" alt="Aşure kazanı">
+
+      <!-- Kazanın ön gövde maskesi (kaşık ve metin kazanın içinden çıkar) -->
+      <img class="final-pot-rim-mask" src="assets/kazan-son-sayfa.png" alt="" aria-hidden="true">
+
+      <!-- Kazan kapağı -->
+      <img class="final-lid-img" id="finalLid" src="assets/kazan-kapak-son-sayfa.png" alt="Kazan kapağı">
+    </div>
+
+      <!-- Kazanın içinden çıkar gibi yükselen metin -->
+      <div class="final-text-rise" id="finalTextRise">
+        <p>
+          Aşureyi yalnızca bir tatlı olarak değerlendirdiğimizde, taşıdığı tarihsel ve kültürel anlamların önemli bir bölümünü gözden kaçırırız. Aynı yemek; bir yerde bereket ve ikramla, başka bir toplulukta Kerbela’nın ve matem geleneğinin hatırlanmasıyla ilişkilendirilir. Anuşabur ve Koliva gibi yiyecekler de benzer malzemelerin farklı ritüel amaçlarla kullanılabildiğini gösterir.
+        </p>
+        <p class="ft-result">
+          Bir yemeğin anlamı yalnızca tarifinde saklı değildir; onu kimin hazırladığı, hangi zamanda pişirdiği, kimlerle paylaştığı ve hangi anıyı yaşattığı da kültürel kimliğini belirler.
+        </p>
+
+
+        <div class="final-objects" aria-label="Önceki bölümlere dön">
+          <button type="button" class="final-obj-btn" data-jump="#communityTrack">
+            <img src="assets/kazan-only.png" alt="Kazan">
+            <strong>Kazan</strong>
+            <span>Hazırlama ve ortak emek</span>
+          </button>
+          <button type="button" class="final-obj-btn" data-jump="#kazandanKaseyeSection">
+            <img src="assets/bowl-1.png" alt="Kâse">
+            <strong>Kâse</strong>
+            <span>Sunum ve tüketim</span>
+          </button>
+          <button type="button" class="final-obj-btn" data-jump="#culturesTrack">
+            <img src="assets/wheat-head.png" alt="Buğday">
+            <strong>Buğday</strong>
+            <span>Ritüel yiyecekler</span>
+          </button>
+          <button type="button" class="final-obj-btn" data-jump="#paylasmaninRitueliSection">
+            <img src="assets/hand-asure.png" alt="Dağıtım kabı">
+            <strong>Dağıtım kabı</strong>
+            <span>Paylaşım ve ilişkiler</span>
+          </button>
+        </div>
+
+        <p class="ft-poetic">“Bir kâseye sığan yalnızca bir yemek değil, farklı toplulukların hafızasıdır.”</p>
+      </div>
+
+
+    <div class="final-scroll-hint" id="finalScrollHint">Kaydırarak kazanı aç ↓</div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const track = document.getElementById('sonBolumTrack');
+  if (!track) return;
+
+  const lid = document.getElementById('finalLid');
+  const spoon = document.getElementById('finalSpoon');
+  const textRise = document.getElementById('finalTextRise');
+  const steam = document.getElementById('finalSteam');
+  const stage = document.getElementById('finalStage');
+  const hint = document.getElementById('finalScrollHint');
+  const kicker = document.getElementById('finalKicker');
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  track.querySelectorAll('.final-obj-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.style.transform = 'scale(1.18)';
+      setTimeout(() => { btn.style.transform = ''; }, 220);
+    });
+  });
+
+  function updateFinalScene() {
+    const rect = track.getBoundingClientRect();
+    const total = Math.max(1, track.offsetHeight - window.innerHeight);
+    const p = clamp01(-rect.top / total);
+
+    // 1. Aşama (0.00 - 0.14): Kazan ortaya yerleşir
+    const enterP = easeOut(clamp01(p / 0.14));
+    // 5. Aşama (0.70 - 0.88): Metin gelirken kazan aşağı kayıp kaybolur
+    const potExitP = easeInOut(clamp01((p - 0.70) / 0.18));
+    const stageY = (1 - enterP) * 60 + potExitP * 110;
+    const stageScale = (0.92 + enterP * 0.08) * (1 - potExitP * 0.12);
+    stage.style.transform = `translate3d(0, ${stageY}px, 0) scale(${stageScale})`;
+    stage.style.opacity = String(1 - potExitP);
+    stage.style.pointerEvents = potExitP > 0.8 ? 'none' : 'auto';
+
+    // 2. Aşama (0.14 - 0.36): Kapak tencereden ayrılıp yukarı-sağa kalkar
+    const lidP = easeInOut(clamp01((p - 0.14) / 0.22));
+    const lidY = -lidP * 260;
+    const lidX = lidP * 140;
+    const lidRot = lidP * 22;
+    const lidOp = 1 - clamp01((p - 0.30) / 0.12);
+    lid.style.transform = `translate3d(${lidX}px, ${lidY}px, 0) rotate(${lidRot}deg)`;
+    lid.style.opacity = String(lidOp);
+
+    // Buhar kapak açılınca belirir
+    const steamOp = clamp01((p - 0.20) / 0.16) * (1 - clamp01((p - 0.72) / 0.20)) * 0.65;
+    steam.style.opacity = String(steamOp);
+
+    // 3. Aşama (0.34 - 0.54): Kaşık yukarıdan gelip kazanın içine girer
+    const spoonInP = easeOut(clamp01((p - 0.34) / 0.20));
+    // 4. Aşama (0.54 - 0.78): Kaşık kazan içinde sağ-sol karıştırma hareketi yapar
+    const stirP = clamp01((p - 0.54) / 0.24);
+    const stirX = stirP > 0 ? Math.sin(stirP * Math.PI * 4) * 58 * (1 - clamp01((p - 0.76) / 0.14)) : 0;
+    const stirRot = stirP > 0 ? Math.sin(stirP * Math.PI * 4) * 14 * (1 - clamp01((p - 0.76) / 0.14)) : 0;
+
+    const spoonY = (1 - spoonInP) * -220 + spoonInP * 16;
+    const spoonOp = clamp01((p - 0.32) / 0.10) * (1 - clamp01((p - 0.80) / 0.12));
+    spoon.style.transform = `translate3d(${stirX}px, ${spoonY}px, 0) rotate(${stirRot}deg)`;
+    spoon.style.opacity = String(spoonOp);
+
+    // 5. Aşama (0.72 - 0.94): Kazan kaybolurken metin ortada belirir
+    const textP = easeOut(clamp01((p - 0.72) / 0.22));
+    const textY = (1 - textP) * 70;
+    const textScale = 0.92 + textP * 0.08;
+    textRise.style.transform = `translate(-50%, calc(-50% + ${textY}px)) scale(${textScale})`;
+    textRise.style.opacity = String(textP);
+    textRise.style.pointerEvents = textP > 0.35 ? 'auto' : 'none';
+
+    if (kicker) {
+      kicker.style.opacity = String(1 - clamp01((p - 0.70) / 0.14));
+    }
+
+    if (hint) {
+      if (p < 0.14) hint.textContent = 'Kaydırarak kazanı aç ↓';
+      else if (p < 0.36) hint.textContent = 'Kapak açılıyor…';
+      else if (p < 0.54) hint.textContent = 'Kaşık kazana giriyor…';
+      else if (p < 0.74) hint.textContent = 'Kazanı karıştır…';
+      else { hint.textContent = ''; hint.style.opacity = '0'; }
+      if (p < 0.74) hint.style.opacity = '1';
+    }
+  }
+
+  window.addEventListener('scroll', updateFinalScene, { passive: true });
+  window.addEventListener('resize', updateFinalScene);
+  updateFinalScene();
+})();
+</script>
+
+
+<script>
+(()=>{
+  const glow = document.getElementById('globalCursorGlow');
+  if(!glow) return;
+  window.addEventListener('pointermove', (e)=>{
+    glow.style.setProperty('--gx', e.clientX.toFixed(1) + 'px');
+    glow.style.setProperty('--gy', e.clientY.toFixed(1) + 'px');
+  }, {passive:true});
+})();
+</script>
+
+<script>
+/* 6. SAYFA: SCROLL İLE KATMANLI TOPLULUK SAHNESİ */
+(function(){
+  const track = document.getElementById('communityTrack');
+  const stage = document.getElementById('communitySceneCard');
+  const lKazan = document.getElementById('commLayerKazan');
+  const lKase1 = document.getElementById('commLayerKase1');
+  const lKase2 = document.getElementById('commLayerKase2');
+  const lKase3 = document.getElementById('commLayerKase3');
+  const lKase4 = document.getElementById('commLayerKase4');
+  const lKase5 = document.getElementById('commLayerKase5');
+  const lKaseler = [lKase1, lKase2, lKase3, lKase4, lKase5].filter(Boolean);
+  const lSol = document.getElementById('commLayerKadinSol');
+  const lOrta = document.getElementById('commLayerKadinOrta');
+  const lSag = document.getElementById('commLayerKadinSag');
+  const hint = document.getElementById('communityScrollHint');
+  if (!track || !lKazan || lKaseler.length !== 5 || !lSol || !lOrta || !lSag) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  let mouseX = 0, mouseY = 0;
+  let targetMouseX = 0, targetMouseY = 0;
+
+  if (stage) {
+    stage.addEventListener('mousemove', function(e){
+      const r = stage.getBoundingClientRect();
+      targetMouseX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+      targetMouseY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+    });
+    stage.addEventListener('mouseleave', function(){
+      targetMouseX = 0;
+      targetMouseY = 0;
+    });
+  }
+
+  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+  function seg(p, a, b){ return clamp01((p - a) / (b - a)); }
+  function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+
+  function render(){
+    const rect = track.getBoundingClientRect();
+    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+    const p = clamp01(-rect.top / maxScroll);
+
+    mouseX += (targetMouseX - mouseX) * 0.08;
+    mouseY += (targetMouseY - mouseY) * 0.08;
+
+    if (hint) {
+      if (p > 0.06) hint.classList.add('is-hidden');
+      else hint.classList.remove('is-hidden');
+    }
+
+    // 1. Kazan (0.00 -> 0.22)
+    const tKazan = easeOutCubic(seg(p, 0.00, 0.22));
+    lKazan.style.opacity = tKazan.toFixed(3);
+    lKazan.style.transform = `translate3d(${(mouseX * 5).toFixed(2)}px, ${((1 - tKazan) * 72 + mouseY * 4).toFixed(2)}px, 0) scale(${(0.94 + 0.06 * tKazan).toFixed(4)})`;
+
+    // 2. Kaseler tek tek sırayla (0.16 -> 0.48)
+    const kaseWindows = [
+      [0.16, 0.24, -44, 24],
+      [0.22, 0.30, -24, 34],
+      [0.28, 0.36,   0, 42],
+      [0.34, 0.42,  24, 34],
+      [0.40, 0.48,  44, 24]
+    ];
+    for (let i = 0; i < lKaseler.length; i++) {
+      const [a, b, dx, dy] = kaseWindows[i];
+      const tk = easeOutCubic(seg(p, a, b));
+      const el = lKaseler[i];
+      el.style.opacity = tk.toFixed(3);
+      const px = (1 - tk) * dx + mouseX * (7 + i * 1.2);
+      const py = (1 - tk) * dy + mouseY * (5 + i * 0.8);
+      const sc = (0.95 + 0.05 * tk).toFixed(4);
+      el.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(${sc})`;
+    }
+
+    // 3. Soldaki kadın (0.38 -> 0.60)
+    const tSol = easeOutCubic(seg(p, 0.38, 0.60));
+    lSol.style.opacity = tSol.toFixed(3);
+    lSol.style.transform = `translate3d(${((1 - tSol) * -90 + mouseX * 12).toFixed(2)}px, ${((1 - tSol) * 24 + mouseY * 7).toFixed(2)}px, 0)`;
+
+    // 4. Ortadaki kadın (0.52 -> 0.74)
+    const tOrta = easeOutCubic(seg(p, 0.52, 0.74));
+    lOrta.style.opacity = tOrta.toFixed(3);
+    lOrta.style.transform = `translate3d(${(mouseX * 10).toFixed(2)}px, ${((1 - tOrta) * -76 + mouseY * 8).toFixed(2)}px, 0)`;
+
+    // 5. Sağdaki iki kadın (0.66 -> 0.88)
+    const tSag = easeOutCubic(seg(p, 0.66, 0.88));
+    lSag.style.opacity = tSag.toFixed(3);
+    lSag.style.transform = `translate3d(${((1 - tSag) * 90 + mouseX * 14).toFixed(2)}px, ${((1 - tSag) * 24 + mouseY * 7).toFixed(2)}px, 0)`;
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+})();
+</script>
+
+</body>
+</html>
